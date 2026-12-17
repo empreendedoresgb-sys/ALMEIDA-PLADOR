@@ -1,0 +1,1131 @@
+
+# **ALMEIDA PLADUR — MASTER BOOK OF CHARGES**
+
+DOCUMENTO-MESTRE DE DIREÇÃO CRIATIVA, DESIGN, ARQUITETURA E DESENVOLVIMENTO WEB
+
+
+
+Identidade visual definida
+
+Pronto para Antigravity
+
+
+
+Agora temos um elemento essencial: o logótipo oficial da ALMEIDA PLADUR.
+
+**A minha decisão de direção criativa é preservar a identidade original da marca e elevar a sua apresentação digital.** Não vamos substituir a marca por uma identidade genérica de arquitetura.
+
+## **1. Análise do logótipo oficial**
+
+# **ALMEIDA PLADUR**
+
+Pladur - Remodelações Saudável - Agradável
+
+**Elementos identificados no ficheiro enviado:**
+
+- Símbolo arquitetónico com edifícios, divisórias e formas de construção.
+- Preto: estrutura e solidez.
+- Azul: ALMEIDA e elementos arquitetónicos.
+- Cinzento: PLADUR e construção.
+- Branco: contraste e espaços.
+- Assinatura descritiva abaixo do nome.
+
+**Regra de preservação:** o logótipo enviado é a fonte oficial. Não redesenhar, não deformar, não mudar as proporções, não trocar as cores originais e não substituir o símbolo por uma casa genérica.
+
+A paleta do website será uma evolução da marca:
+
+| Elemento               | Cor       |
+| ---------------------- | --------- |
+| Azul institucional     | `#087DB8` |
+| Cinzento institucional | `#777475` |
+| Preto                  | `#171717` |
+| Branco                 | `#FFFFFF` |
+| Marfim                 | `#F5F4F0` |
+| Cinzento claro         | `#E9E8E5` |
+
+O azul e o cinzento serão utilizados como acentos institucionais, enquanto o branco, marfim e preto dominarão a experiência minimalista.
+
+## **2. Sobre a referência de design**
+
+Encontrei na tua biblioteca um material sobre construção de páginas cinematográficas, com orientações de GSAP, ScrollTrigger, tipografia, animação e eliminação de padrões genéricos de IA. Vou incorporar esses princípios no projeto.&#x20;
+
+Fichier markdown(1).md collé
+
+
+
+Há, contudo, duas referências que ainda precisam de estar disponíveis no ambiente de desenvolvimento:
+
+1. O documento exato **ALMEIDA PLADUR PROJETO WEB SITE** não apareceu na pesquisa da biblioteca.
+2. O endereço URL do website de referência não foi incluído na mensagem.
+
+Por isso, o caderno abaixo contém instruções obrigatórias para o Antigravity localizar e analisar esses materiais antes de implementar. Não vou inventar características de um website que ainda não foi identificado.
+
+## **3. MASTER BOOK OF CHARGES — documento de execução**
+
+O documento seguinte é o comando principal do projeto. Deve ser entregue ao Antigravity como instrução de execução, não apenas como inspiração.
+
+# ALMEIDA PLADUR
+
+# MASTER BOOK OF CHARGES — WEBSITE 2026/2027
+
+**Versão:** 1.0 — Documento mestre de execução\
+**Marca:** ALMEIDA PLADUR\
+**Promotor:** Nandinho de Almeida\
+**Mercado:** Portugal — Porto e região Norte\
+**Idioma:** Português de Portugal\
+**Identidade:** Minimal Architecture\
+**Experiência:** Cinematic Interactive Website\
+**Objetivo:** Posicionamento premium, aquisição de clientes e desenvolvimento comercial.
+
+---
+
+# PARTE I — MISSÃO E VISÃO DO PROJETO
+
+## 1.1. Missão
+
+Desenvolver um website institucional e comercial de nível internacional para a ALMEIDA PLADUR, empresa especializada em pladur, remodelações, design de interiores e exteriores e serviços imobiliários.
+
+O website deve transmitir profissionalismo, confiança, qualidade, competência técnica e capacidade de transformação de espaços.
+
+Não construir uma página institucional convencional.
+
+Construir uma experiência digital cinematográfica que apresente a empresa, demonstre a qualidade dos seus serviços e transforme visitantes em potenciais clientes.
+
+## 1.2. Objetivos estratégicos
+
+1. Construir uma marca reconhecível no mercado português.
+2. Conquistar clientes particulares e empresariais.
+3. Receber pedidos de orçamento qualificados.
+4. Apresentar projetos e trabalhos realizados.
+5. Criar relações com arquitetos, imobiliárias e empresas de construção.
+6. Promover a valorização dos imóveis.
+7. Demonstrar compromisso com segurança e qualidade.
+8. Criar uma plataforma preparada para crescimento futuro.
+
+## 1.3. Posicionamento
+
+ALMEIDA PLADUR deve posicionar-se como uma marca de soluções personalizadas para transformação e valorização de espaços.
+
+**Slogan:** A arte de saber viver.
+
+**Assinatura:** Pladur & Remodelações — Saudável e Agradável.
+
+**Lema:** Serviço personalizado, resultados garantidos.
+
+Mensagem central:
+
+"Cada espaço tem potencial. A nossa missão é transformá-lo num ambiente mais funcional, confortável, moderno e agradável."
+
+---
+
+# PARTE II — ANÁLISE OBRIGATÓRIA DOS MATERIAIS
+
+## 2.1. Ficheiros de referência
+
+Antes de desenvolver qualquer componente:
+
+1. Localizar o logótipo oficial ALMEIDA PLADUR fornecido pelo cliente.
+2. Localizar o documento denominado "ALMEIDA PLADUR PROJETO WEB SITE".
+3. Identificar o website de referência fornecido pelo cliente, caso esteja disponível nos ficheiros ou nas instruções do projeto.
+4. Analisar todos os materiais existentes.
+5. Extrair informações comerciais, identidade, serviços, referências visuais e requisitos técnicos.
+6. Não substituir informações existentes por conteúdo inventado.
+
+Se o documento não estiver disponível, procurar nos diretórios do projeto, ficheiros partilhados e materiais fornecidos.
+
+Se continuar indisponível, comunicar a limitação e continuar com os dados confirmados neste documento.
+
+## 2.2. Análise do website de referência
+
+Atuar simultaneamente como:
+
+- Senior Product Designer.
+- Creative Director.
+- Senior UX/UI Designer.
+- Creative Developer.
+- Senior Frontend Engineer.
+- Motion Designer.
+- Web Performance Engineer.
+
+Realizar uma análise exaustiva do website de referência.
+
+Examinar:
+
+1. Direção artística.
+2. Personalidade da marca.
+3. Estrutura e hierarquia.
+4. Sistema de grelha.
+5. Espaçamento e alinhamento.
+6. Navegação e comportamento do menu.
+7. Composição do hero.
+8. Tipografia.
+9. Sistema cromático.
+10. Botões e estados de interação.
+11. Cartões e contentores.
+12. Todas as secções visíveis.
+13. Fotografia e recursos gráficos.
+14. Ícones.
+15. Animações.
+16. Interações hover.
+17. Microinterações.
+18. Efeitos de scroll.
+19. Transições entre secções.
+20. Adaptação mobile.
+21. Acessibilidade.
+22. Desempenho.
+23. Consistência visual.
+24. Elementos responsáveis pela perceção premium.
+
+Analisar também o comportamento real do website através de:
+
+- Capturas de ecrã.
+- Inspeção de diferentes resoluções.
+- Navegação pelas páginas.
+- Interações com os menus.
+- Observação das animações.
+- Inspeção técnica quando possível.
+
+Produzir um relatório de referência antes de começar a implementação.
+
+**IMPORTANTE:** Utilizar a referência como fonte de aprendizagem e inspiração. Não copiar logótipos, conteúdos protegidos ou código proprietário. Adaptar os padrões de experiência à identidade ALMEIDA PLADUR.
+
+---
+
+# PARTE III — IDENTIDADE VISUAL OFICIAL
+
+## 3.1. Logótipo
+
+O logótipo fornecido pelo cliente é a fonte oficial da identidade.
+
+Características visuais:
+
+- Símbolo arquitetónico.
+- Edifícios e estruturas geométricas.
+- Elementos pretos.
+- Elementos azuis.
+- Elementos cinzentos.
+- Nome ALMEIDA PLADUR.
+- Assinatura descritiva.
+
+Regras obrigatórias:
+
+- Preservar proporções.
+- Preservar cores originais.
+- Preservar o símbolo.
+- Não reconstruir com inteligência artificial.
+- Não substituir por outro logótipo.
+- Não deformar.
+- Não recortar elementos importantes.
+
+Preparar versões técnicas:
+
+- Logótipo horizontal.
+- Logótipo sobre fundo branco.
+- Logótipo sobre fundo escuro, se a versão original permitir.
+- Favicon derivado do símbolo original.
+- SVG vetorial apenas se a conversão preservar fielmente o desenho.
+- PNG transparente de alta resolução.
+
+Não inventar elementos inexistentes.
+
+## 3.2. Paleta cromática
+
+Cores institucionais:
+
+- Azul: #087DB8
+- Cinzento: #777475
+- Preto: #171717
+- Branco: #FFFFFF
+
+Cores de interface:
+
+- Marfim: #F5F4F0
+- Cinzento claro: #E9E8E5
+- Cinzento secundário: #777777
+
+Utilização:
+
+- 70% superfícies claras.
+- 20% preto, cinzento e elementos estruturais.
+- 10% azul institucional e destaques.
+
+Estas percentagens são orientadoras, não regras rígidas.
+
+O resultado deve ser visualmente equilibrado.
+
+## 3.3. Tipografia
+
+Tipografia principal: Manrope.
+
+Tipografia secundária: Inter.
+
+Hierarquia:
+
+- Hero: 72–104 px em ecrãs grandes.
+- Títulos de secção: 42–64 px.
+- Subtítulos: 24–32 px.
+- Texto normal: 16–18 px.
+- Texto auxiliar: 12–14 px.
+- Botões: 14–16 px.
+
+Ajustar proporcionalmente para tablets e telemóveis.
+
+Utilizar pesos tipográficos entre 300 e 700, evitando excesso de negrito.
+
+---
+
+# PARTE IV — EXPERIÊNCIA CINEMATOGRÁFICA
+
+## 4.1. Conceito
+
+MINIMAL INTERFACE. CINEMATIC EXPERIENCE.
+
+A interface deve ser simples, mas a experiência visual deve ser memorável.
+
+Não utilizar animações decorativas sem finalidade.
+
+Cada animação deve contribuir para:
+
+- Narrativa.
+- Hierarquia.
+- Descoberta.
+- Perceção de qualidade.
+- Conversão comercial.
+
+## 4.2. Cinematic Hero
+
+Criar uma secção inicial em ecrã inteiro.
+
+Elementos:
+
+- Vídeo arquitetónico em segundo plano.
+- Logótipo oficial.
+- Navegação minimalista.
+- Mensagem principal.
+- Descrição curta.
+- Botão de orçamento.
+- Botão para descobrir projetos.
+- Indicador de scroll.
+
+Mensagem principal:
+
+"Transformamos espaços. Criamos novas formas de viver."
+
+Descrição:
+
+"Pladur, remodelações e design de interiores, com atenção a cada detalhe."
+
+Botão principal:
+
+"SOLICITAR ORÇAMENTO"
+
+Botão secundário:
+
+"DESCOBRIR PROJETOS"
+
+## 4.3. Vídeo cinematográfico
+
+Direção visual:
+
+- Interiores contemporâneos.
+- Tetos falsos com iluminação integrada.
+- Divisórias modernas.
+- Paredes minimalistas.
+- Ambientes renovados.
+- Materiais e texturas.
+- Acabamentos profissionais.
+- Transformação de espaços.
+
+Evitar vídeos genéricos de construção pesada.
+
+Dar prioridade à arquitetura, ao resultado final e à experiência humana dos espaços.
+
+## 4.4. Scroll-controlled video
+
+Implementar uma sequência cinematográfica controlada pelo scroll.
+
+Requisitos:
+
+- Avanço conforme a posição do scroll.
+- Recuo quando o visitante regressa.
+- Sincronização entre vídeo, texto e imagens.
+- Controlo da reprodução através de requestAnimationFrame ou scheduler adequado.
+- Limitação do tempo entre zero e a duração do vídeo.
+- Evitar operações de seek excessivas.
+- Tratar eventos seeking e seeked.
+- Pausar quando não estiver visível.
+- Disponibilizar alternativa sem vídeo.
+
+Não permitir que a animação prejudique a navegação.
+
+## 4.5. Motor de animação
+
+Utilizar:
+
+- GSAP.
+- ScrollTrigger.
+- Framer Motion quando necessário.
+
+Implementar:
+
+- Pinned sections.
+- Text reveal.
+- Image reveal.
+- Mask transitions.
+- Parallax subtil.
+- Scale transitions.
+- Opacity transitions.
+- Scroll storytelling.
+- Animações de entrada e saída.
+
+Evitar:
+
+- Animações excessivas.
+- Scroll artificial.
+- Efeitos que bloqueiam a interação.
+- Repetição de animações idênticas.
+- Efeitos que prejudicam a acessibilidade.
+
+---
+
+# PARTE V — ARQUITETURA DO WEBSITE
+
+## 5.1. Navegação
+
+Criar uma barra de navegação minimalista.
+
+Desktop:
+
+- Logótipo à esquerda.
+- Menu central ou alinhado à direita.
+- Botão de orçamento destacado.
+- Menu transparente no hero.
+- Menu com fundo sólido após o scroll.
+
+Mobile:
+
+- Logótipo.
+- Menu hambúrguer.
+- Navegação de fácil utilização.
+- Botão de contacto acessível.
+
+## 5.2. Páginas
+
+Criar as seguintes páginas:
+
+1. Página inicial.
+2. Sobre a empresa.
+3. Serviços.
+4. Projetos.
+5. Detalhe de cada projeto.
+6. Processo de trabalho.
+7. Qualidade e segurança.
+8. Contactos.
+9. Pedido de orçamento.
+10. Política de privacidade.
+11. Política de cookies.
+12. Termos e condições.
+
+---
+
+# PARTE VI — SECÇÕES DA PÁGINA INICIAL
+
+## SECÇÃO 01 — HERO
+
+Experiência cinematográfica em ecrã inteiro.
+
+Texto:\
+"Transformamos espaços. Criamos novas formas de viver."
+
+CTA:\
+"Solicitar orçamento."
+
+## SECÇÃO 02 — MANIFESTO DA MARCA
+
+Título:
+
+"A qualidade de um espaço transforma a forma como vivemos."
+
+Apresentar a filosofia ALMEIDA PLADUR:
+
+- Qualidade.
+- Personalização.
+- Funcionalidade.
+- Conforto.
+- Estética.
+- Confiança.
+
+## SECÇÃO 03 — SOBRE NÓS
+
+Apresentar:
+
+- História.
+- Promotor.
+- Missão.
+- Visão.
+- Valores.
+- Compromisso com o cliente.
+
+Não inventar anos de experiência, número de funcionários, certificações ou dimensão da empresa.
+
+## SECÇÃO 04 — ESPECIALIDADES
+
+Apresentar seis especialidades principais:
+
+1. Divisórias em Pladur.
+2. Tetos falsos e rebaixados.
+3. Isolamento térmico e acústico.
+4. Barramento.
+5. Acabamentos e pintura.
+6. Decoração interna.
+
+Cada serviço terá:
+
+- Fotografia.
+- Título.
+- Descrição.
+- Benefícios.
+- Detalhe técnico.
+- CTA.
+
+## SECÇÃO 05 — PROJETOS
+
+Criar uma galeria arquitetónica premium.
+
+Categorias:
+
+- Residencial.
+- Comercial.
+- Remodelações.
+- Obras novas.
+- Interiores.
+- Tetos e divisórias.
+
+Cada projeto deve permitir:
+
+- Abrir galeria.
+- Visualizar fotografias.
+- Consultar descrição.
+- Identificar serviços.
+- Ver localização geral, se autorizada.
+
+Não apresentar imagens de stock como trabalhos executados pela empresa.
+
+## SECÇÃO 06 — ANTES E DEPOIS
+
+Criar um comparador interativo.
+
+O visitante pode arrastar um controlo horizontal para comparar o espaço antes e depois.
+
+Utilizar fotografias correspondentes do mesmo espaço.
+
+## SECÇÃO 07 — PROCESSO DE TRABALHO
+
+Apresentar seis etapas:
+
+1. Primeiro contacto.
+2. Avaliação técnica.
+3. Orçamento personalizado.
+4. Planeamento.
+5. Execução.
+6. Entrega e acompanhamento.
+
+Criar uma narrativa visual com animações de progressão.
+
+## SECÇÃO 08 — QUALIDADE E SEGURANÇA
+
+Apresentar:
+
+- Planeamento.
+- Materiais adequados.
+- Segurança no trabalho.
+- Organização.
+- Gestão de resíduos.
+- Controlo de qualidade.
+- Garantias legais aplicáveis.
+
+Não apresentar certificações inexistentes.
+
+## SECÇÃO 09 — TESTEMUNHOS
+
+Criar uma secção preparada para testemunhos reais.
+
+Não inventar clientes, fotografias, nomes ou avaliações.
+
+Enquanto não existirem testemunhos autorizados, ocultar a secção ou utilizar uma apresentação institucional sem avaliações fictícias.
+
+## SECÇÃO 10 — PEDIDO DE ORÇAMENTO
+
+Criar um sistema completo de captação de clientes.
+
+## SECÇÃO 11 — CONTACTOS
+
+Apresentar:
+
+- Telefone.
+- Email.
+- Localização.
+- WhatsApp.
+- Redes sociais, quando os endereços forem confirmados.
+- Formulário de contacto.
+
+## SECÇÃO 12 — FOOTER
+
+Rodapé premium:
+
+- Logótipo.
+- Slogan.
+- Navegação.
+- Serviços.
+- Contactos.
+- Políticas.
+- Direitos reservados.
+
+---
+
+# PARTE VII — SISTEMA INTELIGENTE DE ORÇAMENTOS
+
+## 7.1. Formulário
+
+Campos obrigatórios ou opcionais conforme a necessidade:
+
+- Nome.
+- Email.
+- Telefone.
+- Localização da obra.
+- Tipo de imóvel.
+- Serviço.
+- Área em m².
+- Descrição.
+- Orçamento indicativo.
+- Prazo pretendido.
+- Fotografias do espaço.
+
+## 7.2. Funcionamento
+
+1. Cliente preenche o formulário.
+2. Sistema valida os dados no servidor.
+3. Pedido é registado na base de dados.
+4. Empresa recebe notificação.
+5. Cliente recebe confirmação.
+6. Administrador consulta o pedido.
+7. Empresa contacta o cliente.
+8. Pedido passa para avaliação e orçamento.
+
+Estados:
+
+- Novo.
+- Em análise.
+- Visita agendada.
+- Orçamento em preparação.
+- Orçamento enviado.
+- Aceite.
+- Recusado.
+- Concluído.
+
+Não emitir automaticamente propostas com preços finais sem regras comerciais aprovadas.
+
+---
+
+# PARTE VIII — PAINEL ADMINISTRATIVO
+
+Criar uma área privada de gestão.
+
+Módulos:
+
+1. Dashboard.
+2. Clientes.
+3. Pedidos de orçamento.
+4. Projetos.
+5. Galeria.
+6. Serviços.
+7. Testemunhos.
+8. Mensagens.
+9. Documentos.
+10. Configurações.
+
+Indicadores:
+
+- Pedidos recebidos.
+- Pedidos em análise.
+- Orçamentos enviados.
+- Orçamentos aceites.
+- Taxa de conversão.
+- Obras em execução.
+- Volume comercial.
+
+Criar gestão de permissões.
+
+O administrador deve poder atualizar textos, imagens, projetos e informações sem modificar o código.
+
+---
+
+# PARTE IX — TECNOLOGIA
+
+Stack preferencial:
+
+- React 19.
+- TypeScript.
+- Vite.
+- Tailwind CSS 3.4.17.
+- GSAP 3.
+- ScrollTrigger.
+- Framer Motion.
+- Lucide React.
+- Supabase.
+- Vercel.
+
+Utilizar Next.js se a arquitetura e os requisitos de SEO, rotas e servidor justificarem essa escolha.
+
+Não misturar frameworks desnecessariamente.
+
+Arquitetura modular, componentes reutilizáveis e código limpo.
+
+Separar:
+
+- Componentes visuais.
+- Dados.
+- Serviços.
+- Formulários.
+- Animações.
+- Administração.
+- Integrações.
+
+---
+
+# PARTE X — DESEMPENHO
+
+Objetivo: experiência rápida e estável em todos os dispositivos.
+
+Implementar:
+
+- WebP e AVIF.
+- Imagens responsivas.
+- Lazy loading.
+- Vídeos comprimidos.
+- Preload seletivo.
+- Poster images.
+- Font loading otimizado.
+- Code splitting.
+- Cache.
+- Monitorização de erros.
+
+Metas:
+
+- Core Web Vitals dentro dos limites recomendados.
+- Lighthouse 90+ como objetivo, não como garantia.
+- Excelente experiência mobile.
+- Navegação funcional mesmo sem vídeo.
+
+Não sacrificar velocidade em nome de animações.
+
+---
+
+# PARTE XI — SEGURANÇA E CONFORMIDADE
+
+Preparar o projeto para as obrigações aplicáveis em Portugal e na União Europeia.
+
+Incluir:
+
+- RGPD.
+- Consentimento de cookies quando exigido.
+- Política de privacidade.
+- Termos e condições.
+- HTTPS.
+- Proteção dos formulários.
+- Validação no servidor.
+- Proteção contra spam.
+- Upload seguro de fotografias.
+- Limitação de pedidos.
+- Proteção de credenciais.
+- Row Level Security no Supabase.
+- Controlo de acesso administrativo.
+- Registo de ações relevantes.
+
+Aplicar requisitos legais relativos a:
+
+- Direitos dos consumidores.
+- Contratos de prestação de serviços.
+- Garantias legais.
+- Segurança e saúde no trabalho.
+- Requisitos da atividade de construção, quando aplicáveis.
+- Gestão de resíduos.
+
+O conteúdo jurídico deve ser validado para a atividade concreta da empresa.
+
+---
+
+# PARTE XII — SEO E CRESCIMENTO COMERCIAL
+
+Otimizar para pesquisas relacionadas com:
+
+- Pladur Porto.
+- Remodelações Porto.
+- Tetos falsos Porto.
+- Divisórias em Pladur.
+- Isolamento acústico.
+- Isolamento térmico.
+- Remodelação de apartamentos.
+- Remodelação de moradias.
+- Design de interiores Porto.
+
+Implementar:
+
+- Meta titles.
+- Meta descriptions.
+- URLs amigáveis.
+- Sitemap XML.
+- Robots.txt.
+- Open Graph.
+- Schema.org LocalBusiness ou tipo adequado.
+- Google Search Console.
+- Google Analytics, com configuração de consentimento aplicável.
+
+Criar páginas individuais de serviços e localização apenas quando existirem conteúdos reais e úteis.
+
+---
+
+# PARTE XIII — RESPONSIVIDADE
+
+Desktop:
+
+- Experiência cinematográfica completa.
+- Vídeo de alta qualidade.
+- Scroll storytelling.
+- Imagens amplas.
+- Interações refinadas.
+
+Tablet:
+
+- Animações adaptadas.
+- Navegação otimizada.
+- Imagens responsivas.
+
+Mobile:
+
+- Vídeo vertical otimizado ou sequência simplificada.
+- Menu compacto.
+- Botões táteis.
+- Formulários simples.
+- Animações reduzidas.
+- Navegação rápida.
+- Acesso imediato ao telefone e orçamento.
+
+Respeitar prefers-reduced-motion.
+
+---
+
+# PARTE XIV — CONTROLO DE QUALIDADE
+
+Antes da entrega, realizar testes:
+
+1. Todas as páginas abrem corretamente.
+2. Todos os links funcionam.
+3. Todas as imagens carregam.
+4. O logótipo está correto.
+5. O menu funciona.
+6. Os formulários funcionam.
+7. Os dados chegam à base de dados.
+8. As notificações são entregues.
+9. O vídeo funciona.
+10. O scroll reverso funciona.
+11. As animações não bloqueiam.
+12. A experiência mobile está validada.
+13. Acessibilidade verificada.
+14. Segurança testada.
+15. SEO verificado.
+16. Core Web Vitals avaliados.
+
+Não declarar uma integração funcional sem a testar.
+
+Não apresentar conteúdo fictício como informação real da empresa.
+
+---
+
+# PARTE XV — FASES DE EXECUÇÃO
+
+FASE 1 — Auditoria dos materiais e análise da referência.
+
+FASE 2 — Direção artística e sistema de design.
+
+FASE 3 — Protótipo de alta fidelidade.
+
+FASE 4 — Desenvolvimento frontend.
+
+FASE 5 — Motor cinematográfico.
+
+FASE 6 — Sistema de orçamentos.
+
+FASE 7 — Base de dados e administração.
+
+FASE 8 — Segurança, SEO e conformidade.
+
+FASE 9 — Testes e otimização.
+
+FASE 10 — Publicação e entrega.
+
+Cada fase deve ser validada antes de avançar para funcionalidades que dependam dela.
+
+---
+
+# PARTE XVI — CRITÉRIOS DE ACEITAÇÃO
+
+O projeto só será considerado concluído quando:
+
+- A identidade oficial estiver preservada.
+- O website tiver todas as páginas previstas.
+- A experiência cinematográfica estiver funcional.
+- A versão mobile estiver otimizada.
+- Os formulários estiverem ligados à base de dados.
+- O painel administrativo estiver protegido.
+- As imagens e vídeos estiverem otimizados.
+- As políticas e avisos estiverem preparados.
+- Os testes funcionais estiverem concluídos.
+- O projeto estiver pronto para produção.
+
+## DIRETIVA FINAL
+
+Não construir um website genérico de construção.
+
+Construir uma experiência digital de arquitetura e remodelação, com identidade própria, rigor visual, narrativa cinematográfica e capacidade comercial real.
+
+Cada fotografia deve valorizar o espaço.
+
+Cada animação deve ter uma finalidade.
+
+Cada secção deve reforçar a confiança.
+
+Cada interação deve ser intuitiva.
+
+Cada página deve contribuir para a aquisição de clientes.
+
+**ALMEIDA PLADUR — A ARTE DE SABER VIVER.**
+
+MINIMAL DESIGN. CINEMATIC STORYTELLING. ARCHITECTURAL EXCELLENCE.
+
+## **4. Instruções importantes para preparar o Antigravity**
+
+Antes de enviar o comando, coloca estes materiais na pasta principal do projeto:
+
+**Estrutura recomendada**
+
+**ALMEIDA-PLADUR-WEBSITE/**
+
+`logo-oficial-almeida-pladur.png`
+
+`ALMEIDA PLADUR PROJETO WEB SITE.pdf`
+
+`referencia-website.txt`
+
+`assets/`
+
+`references/`
+
+`MASTER-BOOK-OF-CHARGES.md`
+
+O ficheiro `referencia-website.txt` deve conter o endereço exato do site que queres utilizar como referência.
+
+## **5. O que falta para fechar o projeto**
+
+Preciso apenas de uma informação essencial:
+
+**Qual é o endereço URL do website que queres que o Antigravity analise e utilize como referência visual?**
+
+Assim podemos fazer uma verdadeira engenharia reversa da experiência visual e não apenas criar um site inspirado genericamente em arquitetura.
+
+A direção está definida: **preservar a marca ALMEIDA PLADUR, criar uma experiência cinematográfica e transformar o website numa máquina profissional de captação de clientes.**
+
+------------------------------
+PROJETO EMPRESA ALMEIDA PLADUR, pensado em gerar impacto social, confiança do cliente e alinhamento com normas, condições e padrões de segurança vigentes na União Europeia (UE) e em Portugal.
+________________________________________
+
+
+ALMEIDA PLADUR
+
+Pladur & Remodelações – Saudável e Agradável
+Pladur (Gesso cartonado) “Drywal”
+ 
+Slogan: A arte de saber viver
+ Lema: Serviço personalizado, resultados garantidos
+ 
+
+Pladur & Remodelações – Saudável e Agradável
+Slogan: A arte de saber viver
+Lema: Serviço personalizado, resultados garantidos
+Local: Portugal – Porto
+Promotor: Nandinho de Almeida
+Contacto: +351 937 242 582
+Email: almeidanandinho2012@gmail.com
+
+ENQUADRAMENTO E VISÃO DO PROJETO
+A ALMEIDA PLADUR nasce com o objetivo de se tornar uma referência no setor de pladur, remodelações e design de interiores/exteriores, aplicando métodos modernos, materiais certificados e abordagens centradas no cliente.
+Com foco no mercado europeu, especialmente na região Norte de Portugal, a empresa assume um compromisso com qualidade, segurança, sustentabilidade e bem-estar.
+Visão: Transformar espaços em ambientes saudáveis, modernos e acolhedores, combinando estética, funcionalidade e conforto térmico/acústico.
+
+ Missão: Oferecer soluções de remodelação completas, utilizando tecnologia atual, materiais certificados pela UE e mão-de-obra especializada.
+
+PROPOSTA DE VALOR
+Oferecemos soluções integradas que combinam estética, funcionalidade e eficiência energética. Cada projeto é executado com rigor técnico, gestão precisa de prazos e acompanhamento contínuo, garantindo total satisfação do cliente.
+2. ÁREAS DE ESPECIALIZAÇÃO
+1.	Instalação de Pladur
+2.	Remodelação completa
+3.	Design de interiores e exteriores
+4.	Acabamentos e decoração
+5.	Projetos imobiliários (pequenos e médios)
+6.	Consultoria técnica e estética para espaços residenciais e comerciais
+
+3. SERVIÇOS OFERECIDOS
+3.1 Tipologias de Trabalho
+“Divisórias modernas e ambientes renovados”
+1.	Divisórias em pladur
+ – Criação de novos ambientes internos
+ – Aproveitamento de espaço
+ – Soluções modernas e versáteis
+
+2.	Tetos falsos e tetos rebaixados
+ – Design contemporâneo
+ – Integração com iluminação LED
+ – Sistemas acústicos e térmicos
+
+3.	Isolamento térmico e acústico
+ – Sistemas certificados (UE)
+ – Melhoria de conforto e eficiência energética
+
+4.	Barramento e preparação de superfícies
+ – Tratamento profissional para acabamentos perfeitos
+
+5.	Acabamentos e pintura
+ – Pintura decorativa
+ – Efeitos especiais
+ – Acabamentos premium
+
+6.	Decoração interna
+ – Soluções criativas
+ – Personalização segundo o estilo do cliente
+
+
+4. PRINCÍPIOS DE QUALIDADE E SATISFAÇÃO DO CLIENTE
+A ALMEIDA PLADUR coloca o cliente no centro:
+●	Diagnóstico detalhado antes de qualquer obra
+●	Planeamento transparente
+●	Orçamentos claros e sem surpresas
+●	Entregas dentro do prazo
+●	Acompanhamento contínuo
+●	Garantia pós-obra
+
+Resultados obtidos: conforto, estética e durabilidade.
+
+
+5. IMPACTO SOCIAL DO PROJETO
+A empresa contribui positivamente para a sociedade portuguesa e europeia através de:
+●	Transformação de espaços de forma saudável, melhorando qualidade de vida
+●	Criação de ambientes seguros e confortáveis para famílias e empresas
+●	Geração de emprego no setor da construção e decoração
+●	Utilização de materiais certificados e ecológicos
+●	Cumprimento das normas de segurança e sustentabilidade
+●	Promoção da estética moderna e valorização imobiliária
+
+
+6. NORMAS, TERMOS E CONDIÇÕES – PADRÃO EUROPEU
+Todos os serviços respeitam:
+6.1 Normas Técnicas Europeias (EN Standards)
+●	EN 13964 – Tetos suspensos
+●	EN 520 – Placas de gesso (pladur)
+●	EN 13162–13171 – Isolamentos térmicos
+●	EN ISO 717 – Isolamento acústico
+●	EN 13501 – Reação ao fogo dos materiais
+6.2 Regras de Segurança no Trabalho (UE)
+●	Equipamentos de proteção individual obrigatórios
+●	Cumprimento da Diretiva 89/391/CEE
+●	Procedimentos de prevenção de riscos
+6.3 Condições Gerais de Trabalho com o Cliente
+●	Orçamentos escritos
+●	Contrato de prestação de serviços
+●	Cronograma definido
+●	Materiais certificados
+●	Garantia mínima sobre serviços realizados
+●	Responsabilidade civil profissional
+
+________________________________________
+7. ESTRATÉGIA DE POSICIONAMENTO NO MERCADO
+1.	Marca com identidade forte:
+ – Slogan, lema, visual moderno, linguagem de confiança
+2.	Qualidade premium:
+ – Foco nos melhores materiais e técnicas
+3.	Alvo principal:
+ – Residências modernas
+ – Lojas e escritórios
+ – Obras novas e remodelações antigas
+4.	Diferenciação:
+ – Serviço 100% personalizado
+ – Acompanhamento técnico
+ – Garantia de resultados
+
+8. PLANO DE COMUNICAÇÃO E MARKETING
+●	Presença ativa nas redes sociais: Instagram, Facebook, TikTok e LinkedIn
+●	Portfólio digital de obras realizadas
+●	Parcerias com imobiliárias e arquitetos
+●	Página web otimizada (futuro):
+ – UI/UX simples
+ – Marcação de orçamento online
+
+●	Estratégia de vídeo: “Antes e Depois”
+
+9. SUSTENTABILIDADE E RESPONSABILIDADE
+●	Utilização de materiais com baixo impacto ambiental
+●	Reciclagem de resíduos de gesso
+●	Otimização de energia em processos
+●	Projetos que contribuem para eficiência térmica e acústica
+
+CONCLUSÃO
+A ALMEIDA PLADUR posiciona-se como uma empresa moderna, confiável e alinhada às exigências da construção e decoração europeia. Seu foco é criar ambientes saudáveis, confortáveis, tecnicamente seguros e esteticamente impactantes, gerando grande satisfação do cliente e impacto positivo na sociedade.
+
+Local de trabalho: Portugal , Porto, Portugal
+Gmail: almeidanandinho2024@gmial.com 
+almeidanandinho2012@gmail.com
+INTAGRAME https://www.instagram.com/almeida_pladur/ 
+FACBOOK: https://www.facebook.com/profile.php?id=61584375751847 
+  · 
+Informações de contacto: Zap: +351 937 242 582 / 935 776 512
+
+---------------------------------------------------------------
+
+PROPOSTA CORPORATIVA – ALMEIDA PLADUR
+Soluções Premium em Pladur, Remodelações e Design
+1. APRESENTAÇÃO DA EMPRESA
+A ALMEIDA PLADUR é uma empresa especializada em pladur, remodelações e design de interiores e exteriores, com atuação profissional na região do Porto (Portugal). Trabalhamos com máxima qualidade, segurança e materiais certificados pelas normas europeias, assegurando resultados duradouros e ambientes modernos.
+2. PROPOSTA DE VALOR
+Oferecemos soluções integradas que combinam estética, funcionalidade e eficiência energética. Cada projeto é executado com rigor técnico, gestão precisa de prazos e acompanhamento contínuo, garantindo total satisfação do cliente.
+3. SERVIÇOS DISPONÍVEIS
+• Divisórias em pladur
+• Tetos falsos e rebaixados
+• Isolamento térmico e acústico
+• Barramento e preparação de superfícies
+• Acabamentos e pintura
+• Decoração e design de interiores
+4. DIFERENCIAIS COMPETITIVOS
+• Materiais certificados UE
+• Execução rigorosa e acompanhamento técnico
+• Equipa experiente e especializada
+• Cumprimento integral de prazos e orçamentos
+• Garantia formal após a obra
+5. SEGURANÇA E CONFORMIDADE EUROPEIA
+Todos os processos seguem normas EN: 13964, 520, ISO 717, 13501 e regras de segurança da Diretiva 89/391/CEE. A empresa cumpre integralmente práticas de higiene, segurança e gestão de resíduos.
+6. IMPACTO E BENEFÍCIOS PARA O CLIENTE
+• Ambientes modernos, saudáveis e confortáveis
+• Melhoria do valor estético e imobiliário
+• Soluções energeticamente eficientes
+• Processos transparentes e sem surpresas
+7. MODELO DE PARCERIA PARA INVESTIDORES
+Estamos abertos a parcerias em:
+• Projetos imobiliários
+• Remodelações comerciais
+• Expansão de serviços
+Propostas de co-investimento são avaliadas com base em impacto, viabilidade e retorno.
+8. CONTACTOS
+Promotor: Nandinho de Almeida
+Local: Porto, Portugal
+Tel: +351 937 242 582
+Email: almeidanandinho2012@gmail.com
+
+

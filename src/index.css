@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue: #087DB8;
+  --brand-blue-hover: #0064A3;
+  --brand-blue-tint: #E8F4FA;
+  --brand-grey: #777475;
+  --brand-black: #171717;
+  --brand-white: #FFFFFF;
+  --brand-ivory: #F5F4F0;
+  --brand-grey-light: #E9E8E5;
+  --brand-grey-muted: #5E5E5E;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--brand-ivory);
+  color: var(--brand-black);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Signature hero headline gradient mask */
+.hero-headline-mask {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.88) 45%, rgba(255, 255, 255, 0.38) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Orbital caption clip reveal */
+.orbital-cap-tx {
+  clip-path: inset(-20% 100% -20% 0);
+  transition: clip-path 0.85s var(--ease-out-expo);
+}
+.orbital-cap-tx.show {
+  clip-path: inset(-20% -250% -20% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

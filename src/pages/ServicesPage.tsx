@@ -33,7 +33,7 @@ export function ServicesPage() {
               <article
                 key={srv.id}
                 id={srv.slug}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-brand-grey-light bg-white p-6 sm:p-8 shadow-sm"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 sm:p-8 shadow-sm"
               >
                 <div className={`lg:col-span-6 ${reversed ? 'lg:order-2' : ''}`}>
                   <div className="relative overflow-hidden rounded-2xl bg-brand-grey-light aspect-[16/10]">
@@ -44,7 +44,7 @@ export function ServicesPage() {
                       decoding="async"
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute left-3.5 top-3.5 rounded-full bg-brand-black/80 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                    <span className="absolute left-3.5 top-3.5 rounded-full bg-[#171717]/80 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
                       {srv.imageLabel}
                     </span>
                   </div>

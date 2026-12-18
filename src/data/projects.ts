@@ -151,6 +151,9 @@ export const PROJECTS: ProjectItem[] = [
       '/media/moradia-04.jpg',
       '/media/moradia-05.jpg',
       '/media/moradia-06.jpg',
+      '/media/moradia-07-exaustor.jpg',
+      '/media/moradia-08-vao-antes.jpg',
+      '/media/moradia-09-vao-depois.jpg',
     ],
     imageKind: 'real',
     featured: true,
@@ -212,6 +215,60 @@ export const PROJECTS: ProjectItem[] = [
     imageKind: 'real',
     featured: false,
   },
+  {
+    id: 'proj-corredor-teto-led',
+    slug: 'teto-corredor-e-revestimento-pilar',
+    title: 'Teto Contínuo de Corredor & Revestimento de Pilar Hidrófugo',
+    category: 'Tetos e divisórias',
+    tags: ['Tetos e divisórias', 'Obras novas', 'Comercial'],
+    stage: 'Registo de obra',
+    locationLabel: 'Porto e Região Norte, Portugal',
+    summary:
+      'Montagem de tetos falsos em placa standard e revestimento de pilares em pladur hidrófugo com preparação para iluminação embutida.',
+    description:
+      'Execução técnica de corredor técnico com alinhamento de calhas lineares no teto falso e forra hidrófuga em pilares e prumadas, garantindo planeza e proteção mecânica das juntas antes da demão final.',
+    servicesUsed: [
+      'Tetos falsos e rebaixados',
+      'Divisórias em Pladur',
+      'Barramento e preparação de superfícies',
+    ],
+    technicalHighlights: [
+      'Alinhamento a laser para iluminação linear contínua em corredor',
+      'Placas hidrófugas em zonas de transição estrutural e pilares',
+      'Tratamento armado de juntas e cantos para acabamento Q4',
+    ],
+    coverImage: '/media/corredor-teto-01.jpg',
+    gallery: ['/media/corredor-teto-01.jpg', '/media/pilar-hidrofugo-01.jpg'],
+    imageKind: 'real',
+    featured: false,
+  },
+  {
+    id: 'proj-teto-sanca-azul',
+    slug: 'teto-falso-sanca-led-azul',
+    title: 'Teto Falso Decorativo com Ilha Central & Sanca LED',
+    category: 'Interiores',
+    tags: ['Interiores', 'Tetos e divisórias', 'Residencial'],
+    stage: 'Concluído',
+    locationLabel: 'Região Norte, Portugal',
+    summary:
+      'Rebaixamento perimetral com ilha central geométrica, projetores LED encastrados e sanca de iluminação indireta.',
+    description:
+      'Solução decorativa para sala de estar combinando teto falso de níveis diferenciados, pontos focais encastrados e fita LED oculta em sanca contínua para ambiente acolhedor e contemporâneo.',
+    servicesUsed: [
+      'Tetos falsos e rebaixados',
+      'Decoração interna',
+      'Acabamentos e pintura',
+    ],
+    technicalHighlights: [
+      'Geometria em dois planos com iluminação perimetral oculta',
+      'Recortes precisos para focos LED encastrados',
+      'Acabamento contínuo pronto para pintura interior',
+    ],
+    coverImage: '/media/teto-led-azul-01.jpg',
+    gallery: ['/media/teto-led-azul-01.jpg'],
+    imageKind: 'real',
+    featured: false,
+  },
 ];
 
 export interface BeforeAfterPair {
@@ -251,5 +308,32 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterPair[] = [
     afterImage: '/media/ba-parede-depois.jpg',
     kindLabel: 'Registo de obra',
     notes: 'Registo real de obra: montagem de cassete metálica e isolamento acústico antes e após fecho com placas hidrófugas.',
+  },
+  {
+    id: 'ba-vao-exterior',
+    title: 'Vão Exterior — Isolamento e Placa',
+    subtitle: 'Da estrutura com lã mineral ao fecho hidrófugo',
+    beforeImage: '/media/moradia-08-vao-antes.jpg',
+    afterImage: '/media/moradia-09-vao-depois.jpg',
+    kindLabel: 'Registo de obra',
+    notes: 'Registo real de obra: preenchimento da estrutura metálica com lã de rocha seguido de revestimento integral em placas hidrófugas.',
+  },
+  {
+    id: 'ba-sala-led-cove',
+    title: 'Sala Contemporânea com Sanca LED',
+    subtitle: 'Montagem de gesso cartonado até ao ambiente finalizado',
+    beforeImage: '/media/ba-sala-led-antes.jpg',
+    afterImage: '/media/ba-sala-led-depois.jpg',
+    kindLabel: 'Exemplo de transformação',
+    notes: 'Aplicação de placas e tratamento de teto falso até à iluminação LED perimetral quente e acabamento final minimalista.',
+  },
+  {
+    id: 'ba-cozinha-moderna',
+    title: 'Remodelação Integral de Cozinha',
+    subtitle: 'Renovação completa de paredes, teto e iluminação',
+    beforeImage: '/media/ba-cozinha-antes.jpg',
+    afterImage: '/media/ba-cozinha-depois.jpg',
+    kindLabel: 'Exemplo de transformação',
+    notes: 'Transformação total de cozinha antiga com tetos e paredes contínuas em pladur, mobiliário claro e iluminação funcional.',
   },
 ];

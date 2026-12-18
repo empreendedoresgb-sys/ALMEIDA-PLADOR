@@ -29,7 +29,7 @@ export function ProcessPage() {
           {WORK_PROCESS_STEPS.map((item) => (
             <div
               key={item.step}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-3xl border border-brand-grey-light bg-white p-6 sm:p-8"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 sm:p-8"
             >
               <div className="lg:col-span-2 flex items-center gap-4">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-blue text-lg font-bold text-white">
@@ -49,7 +49,7 @@ export function ProcessPage() {
           ))}
         </div>
 
-        <section className="rounded-3xl bg-brand-black text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <section className="rounded-3xl bg-[#171717] text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
             <h2 className="font-display text-2xl sm:text-3xl font-semibold">
               Pronto para iniciar a avaliação técnica do seu espaço?

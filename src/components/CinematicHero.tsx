@@ -100,7 +100,7 @@ export function CinematicHero() {
         const y = (e.clientY / window.innerHeight - 0.5) * 2;
         setPointer({ x, y });
       }}
-      className="relative min-h-[700px] h-[100svh] max-h-[1040px] w-full overflow-hidden bg-brand-black text-white"
+      className="relative min-h-[700px] h-[100svh] max-h-[1040px] w-full overflow-hidden bg-[#171717] text-white"
     >
       {/* Background slides with subtle architectural tint & parallax */}
       {slides.map((slide, idx) => {
@@ -138,13 +138,10 @@ export function CinematicHero() {
         );
       })}
 
-      {/* Bottom seamless blend into Ivory #F5F4F0 */}
+      {/* Bottom seamless blend into section background (Ivory in Light / #0d1117 in Dark) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-40"
-        style={{
-          background: 'linear-gradient(180deg, rgba(245,244,240,0) 0%, rgba(245,244,240,0.88) 78%, #F5F4F0 100%)',
-        }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-40 bg-gradient-to-t from-brand-ivory via-brand-ivory/85 to-transparent"
       />
 
       {/* Main Content Grid */}
@@ -332,7 +329,7 @@ export function CinematicHero() {
         <form
           onSubmit={handleQuickSubmit}
           aria-label="Simulador rápido de pedido de orçamento"
-          className="relative z-20 mx-auto w-full max-w-[980px] rounded-[24px] border border-white/80 bg-white/95 p-2.5 text-brand-black shadow-[0_20px_55px_rgba(23,23,23,0.22)] backdrop-blur-md"
+          className="relative z-20 mx-auto w-full max-w-[980px] rounded-[24px] border border-white/80 dark:border-white/15 bg-white/95 dark:bg-[#151a22]/95 p-2.5 text-brand-black shadow-[0_20px_55px_rgba(23,23,23,0.22)] backdrop-blur-md"
         >
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_0.95fr_auto] items-center">
             {/* Field 1: Serviço */}
@@ -438,7 +435,7 @@ export function CinematicHero() {
             <button
               type="submit"
               aria-label="Avançar para pedido de orçamento"
-              className="flex h-12 w-full lg:w-12 items-center justify-center gap-2 rounded-2xl bg-brand-black text-white transition-all duration-300 hover:bg-brand-blue hover:scale-[1.03]"
+              className="flex h-12 w-full lg:w-12 items-center justify-center gap-2 rounded-2xl bg-[#171717] dark:bg-brand-blue text-white transition-all duration-300 hover:bg-brand-blue dark:hover:bg-brand-blue-hover hover:scale-[1.03]"
             >
               <span className="text-xs font-semibold uppercase tracking-wider lg:hidden">Avançar para Orçamento</span>
               <ArrowRight className="h-4 w-4" />

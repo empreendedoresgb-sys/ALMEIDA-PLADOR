@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { BRAND, CONTACTS, QUOTE_STATUSES, WORK_PROCESS_STEPS } from '../../data/site';
 import { SERVICES } from '../../data/services';
 import { BEFORE_AFTER_PAIRS, PROJECT_CATEGORIES, PROJECTS } from '../../data/projects';
+import { GALLERY_CATEGORIES, GALLERY_PHOTOS, SOCIAL_VIDEOS } from '../../data/gallery';
 
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 
@@ -47,5 +48,27 @@ describe('Integridade de Dados, Identidade Oficial e Ficheiros em Disco', () => 
     });
     assertPublicAssetExists('/media/almeida-showcase.mp4');
     assertPublicAssetExists('/media/almeida-showcase-poster.jpg');
+    assertPublicAssetExists('/media/promotor-nandinho.jpg');
+  });
+
+  it('valida galeria completa, pares Antes/Depois, vídeos Instagram e links sociais', () => {
+    expect(PROJECTS.length).toBe(8);
+    expect(BEFORE_AFTER_PAIRS.length).toBe(6);
+    expect(CONTACTS.instagram).toBe('https://www.instagram.com/almeida_pladur/');
+    expect(CONTACTS.facebook).toBe('https://www.facebook.com/profile.php?id=61584375751847');
+
+    const galleryIds = GALLERY_PHOTOS.map((g) => g.id);
+    expect(new Set(galleryIds).size).toBe(galleryIds.length);
+    for (const cat of GALLERY_CATEGORIES) {
+      expect(GALLERY_PHOTOS.some((p) => p.category === cat), `Empty gallery category: ${cat}`).toBe(true);
+    }
+    GALLERY_PHOTOS.forEach((p) => assertPublicAssetExists(p.src));
+
+    expect(SOCIAL_VIDEOS.length).toBe(3);
+    for (const v of SOCIAL_VIDEOS) {
+      expect(v.url.startsWith('https://www.instagram.com/almeida_pladur/reel/')).toBe(true);
+      expect(v.embedUrl.startsWith('https://www.instagram.com/reel/')).toBe(true);
+      assertPublicAssetExists(v.posterImage);
+    }
   });
 });

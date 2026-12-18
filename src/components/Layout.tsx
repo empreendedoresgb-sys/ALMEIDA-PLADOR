@@ -5,9 +5,14 @@ import { Footer } from './Footer';
 import { CookieBanner } from './CookieBanner';
 import { WhatsAppFloat } from './WhatsAppFloat';
 import { EditModeBar } from './Editable';
+import { captureAttributionFromUrl } from '../lib/attribution';
 
 export function Layout({ children }: { children: ReactNode }) {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
+
+  useEffect(() => {
+    captureAttributionFromUrl();
+  }, [pathname, search]);
 
   useEffect(() => {
     if (hash) {
@@ -21,7 +26,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-brand-ivory text-brand-black">
+    <div className="min-h-screen flex flex-col bg-brand-ivory text-brand-black dark:text-[#f3f4f6] transition-colors duration-200">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

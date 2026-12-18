@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone, Instagram, Facebook } from 'lucide-react';
+import { Mail, MapPin, Phone, Instagram, Facebook, Linkedin, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { LEGAL_LINKS, NAV_LINKS } from '../data/site';
+import { TikTokIcon } from './SocialIcons';
+import { LEGAL_LINKS, NAV_LINKS, buildMailtoUrl, buildWhatsAppUrl } from '../data/site';
+import { buildTrackedOutboundUrl } from '../lib/attribution';
 import { useSiteContent } from '../context/SiteContentContext';
 
 export function Footer() {
   const { content } = useSiteContent();
   return (
-    <footer className="bg-brand-black text-white">
+    <footer className="bg-[#171717] text-white">
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 lg:px-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand column */}
@@ -42,6 +44,11 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/projetos#galeria-completa" className="hover:text-brand-blue transition-colors">
+                  Galeria Completa
+                </Link>
+              </li>
               <li>
                 <Link to="/orcamento" className="text-brand-blue font-medium hover:underline">
                   Pedir Orçamento
@@ -98,9 +105,9 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
-                href={content.contacts.instagram}
+                href={buildTrackedOutboundUrl(content.contacts.instagram, 'footer', 'ig')}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram ALMEIDA PLADUR"
@@ -109,13 +116,51 @@ export function Footer() {
                 <Instagram className="h-4 w-4" />
               </a>
               <a
-                href={content.contacts.facebook}
+                href={buildTrackedOutboundUrl(content.contacts.facebook, 'footer', 'fb')}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook ALMEIDA PLADUR"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white hover:border-brand-blue hover:bg-brand-blue transition-colors"
               >
                 <Facebook className="h-4 w-4" />
+              </a>
+              {content.contacts.tiktok && (
+                <a
+                  href={buildTrackedOutboundUrl(content.contacts.tiktok, 'footer', 'tiktok')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok ALMEIDA PLADUR"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white hover:border-brand-blue hover:bg-brand-blue transition-colors"
+                >
+                  <TikTokIcon className="h-4 w-4" />
+                </a>
+              )}
+              {content.contacts.linkedin && (
+                <a
+                  href={buildTrackedOutboundUrl(content.contacts.linkedin, 'footer', 'linkedin')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn ALMEIDA PLADUR"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white hover:border-brand-blue hover:bg-brand-blue transition-colors"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+              )}
+              <a
+                href={buildWhatsAppUrl(content.contacts.whatsappPrimaryHref)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp ALMEIDA PLADUR"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#15803d] hover:bg-[#15803d] transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+              <a
+                href={buildMailtoUrl(content.contacts.emailHref)}
+                aria-label="Gmail ALMEIDA PLADUR"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white hover:border-brand-blue hover:bg-brand-blue transition-colors"
+              >
+                <Mail className="h-4 w-4" />
               </a>
             </div>
           </div>

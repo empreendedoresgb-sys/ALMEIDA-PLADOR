@@ -30,7 +30,7 @@ export function CookieBanner() {
   return (
     <aside
       aria-label="Aviso de cookies e privacidade"
-      className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-40 rounded-2xl border border-brand-grey-light bg-white/95 p-4 shadow-2xl backdrop-blur-md"
+      className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-40 rounded-2xl border border-brand-grey-light bg-white/95 dark:bg-[#151a22]/95 p-4 shadow-2xl backdrop-blur-md"
     >
       <div className="flex items-start gap-3">
         <Cookie className="h-5 w-5 shrink-0 text-brand-blue mt-0.5" />

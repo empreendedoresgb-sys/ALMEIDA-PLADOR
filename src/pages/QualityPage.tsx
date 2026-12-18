@@ -32,7 +32,7 @@ export function QualityPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {EN_STANDARDS.map((std) => (
-              <div key={std.code} className="rounded-3xl border border-brand-grey-light bg-white p-6">
+              <div key={std.code} className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6">
                 <span className="inline-block rounded-full bg-brand-blue-tint px-3 py-1 text-xs font-mono font-semibold text-brand-blue">
                   {std.code}
                 </span>
@@ -54,7 +54,7 @@ export function QualityPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {QUALITY_PILLARS.map((qp) => (
-              <div key={qp.title} className="rounded-3xl border border-brand-grey-light bg-white p-6">
+              <div key={qp.title} className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6">
                 <h3 className="font-display text-lg font-semibold text-brand-black">{qp.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-brand-grey-muted">
                   {qp.description}
@@ -66,7 +66,7 @@ export function QualityPage() {
 
         {/* Condições gerais & Sustentabilidade */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-3xl border border-brand-grey-light bg-white p-8 space-y-4">
+          <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-8 space-y-4">
             <h2 className="font-display text-2xl font-semibold text-brand-black">
               Condições Gerais de Trabalho com o Cliente
             </h2>
@@ -86,7 +86,7 @@ export function QualityPage() {
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-brand-grey-light bg-brand-black text-white p-8 space-y-4">
+          <div className="rounded-3xl border border-brand-grey-light bg-[#171717] text-white p-8 space-y-4">
             <Recycle className="h-7 w-7 text-brand-blue" />
             <h2 className="font-display text-2xl font-semibold">
               Gestão de Resíduos & Ambiente

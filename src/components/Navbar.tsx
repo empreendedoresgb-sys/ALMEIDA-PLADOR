@@ -1,12 +1,29 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ShieldCheck, ArrowUpRight, Phone } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ShieldCheck,
+  ArrowUpRight,
+  Phone,
+  Instagram,
+  Facebook,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Sun,
+  Moon,
+} from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { NAV_LINKS } from '../data/site';
+import { TikTokIcon } from './SocialIcons';
+import { NAV_LINKS, buildMailtoUrl, buildWhatsAppUrl } from '../data/site';
+import { buildTrackedOutboundUrl } from '../lib/attribution';
 import { useSiteContent } from '../context/SiteContentContext';
+import { useTheme } from '../context/ThemeContext';
 
 export function Navbar() {
   const { content, isAdminAuthenticated } = useSiteContent();
+  const { isDark, toggleTheme } = useTheme();
   const { pathname } = useLocation();
   const isHome = pathname === '/';
   const [scrolled, setScrolled] = useState(false);
@@ -29,7 +46,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         solid
-          ? 'bg-white/95 backdrop-blur-md text-brand-black border-b border-brand-grey-light shadow-[0_8px_30px_rgba(23,23,23,0.05)]'
+          ? 'bg-white/95 dark:bg-[#0d1117]/95 backdrop-blur-md text-brand-black dark:text-[#f3f4f6] border-b border-brand-grey-light shadow-[0_8px_30px_rgba(23,23,23,0.05)]'
           : 'bg-transparent text-white border-b border-white/20'
       }`}
     >
@@ -80,7 +97,21 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
+            title={isDark ? 'Modo Claro' : 'Modo Escuro'}
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+              solid
+                ? 'border-brand-grey-light text-brand-black hover:border-brand-blue hover:text-brand-blue'
+                : 'border-white/40 text-white hover:bg-white/15'
+            }`}
+          >
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
           <Link
             to="/orcamento"
             className="hidden sm:inline-flex items-center gap-2 rounded-full bg-brand-blue px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition-all duration-300 hover:bg-brand-blue-hover hover:-translate-y-0.5"
@@ -127,7 +158,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-brand-grey-light bg-white px-5 py-6 shadow-xl">
+        <div className="lg:hidden border-t border-brand-grey-light bg-white dark:bg-[#0d1117] px-5 py-6 shadow-xl">
           <nav className="flex flex-col gap-3" aria-label="Menu móvel">
             <Link
               to="/"
@@ -166,6 +197,64 @@ export function Navbar() {
               <Phone className="h-4 w-4 text-brand-blue" />
               <span>{content.contacts.phonePrimary}</span>
             </a>
+            <div className="flex items-center justify-center gap-3 pt-1">
+              <a
+                href={buildWhatsAppUrl(content.contacts.whatsappPrimaryHref)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp ALMEIDA PLADUR"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+              <a
+                href={buildTrackedOutboundUrl(content.contacts.instagram, 'mobile_menu', 'ig')}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram ALMEIDA PLADUR"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-grey-light text-brand-black"
+              >
+                <Instagram className="h-4 w-4" />
+              </a>
+              <a
+                href={buildTrackedOutboundUrl(content.contacts.facebook, 'mobile_menu', 'fb')}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook ALMEIDA PLADUR"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-grey-light text-brand-black"
+              >
+                <Facebook className="h-4 w-4" />
+              </a>
+              {content.contacts.tiktok && (
+                <a
+                  href={buildTrackedOutboundUrl(content.contacts.tiktok, 'mobile_menu', 'tiktok')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok ALMEIDA PLADUR"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-grey-light text-brand-black"
+                >
+                  <TikTokIcon className="h-4 w-4" />
+                </a>
+              )}
+              {content.contacts.linkedin && (
+                <a
+                  href={buildTrackedOutboundUrl(content.contacts.linkedin, 'mobile_menu', 'linkedin')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn ALMEIDA PLADUR"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-grey-light text-brand-black"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+              )}
+              <a
+                href={buildMailtoUrl(content.contacts.emailHref)}
+                aria-label="Gmail ALMEIDA PLADUR"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-grey-light text-brand-black"
+              >
+                <Mail className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </div>
       )}

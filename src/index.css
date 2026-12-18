@@ -12,8 +12,26 @@
   --brand-ivory: #F5F4F0;
   --brand-grey-light: #E9E8E5;
   --brand-grey-muted: #5E5E5E;
+  --brand-ivory-rgb: 245 244 240;
+  --brand-grey-light-rgb: 233 232 229;
+  --brand-grey-muted-rgb: 94 94 94;
+  --brand-grey-rgb: 119 116 117;
+  --brand-blue-tint-rgb: 232 244 250;
+  --brand-ink-rgb: 23 23 23;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.dark {
+  color-scheme: dark;
+  --brand-ivory: #0d1117;
+  --brand-black: #f3f4f6;
+  --brand-ivory-rgb: 13 17 23;
+  --brand-grey-light-rgb: 41 48 61;
+  --brand-grey-muted-rgb: 167 175 188;
+  --brand-grey-rgb: 145 154 168;
+  --brand-blue-tint-rgb: 14 48 70;
+  --brand-ink-rgb: 243 244 246;
 }
 
 html {
@@ -23,14 +41,11 @@ html {
   font-family: 'Inter', system-ui, sans-serif;
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
-}
-
 body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 /* Signature hero headline gradient mask */

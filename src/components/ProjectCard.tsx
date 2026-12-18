@@ -13,7 +13,7 @@ export function ProjectCard({ project, variant = 'landscape' }: ProjectCardProps
     return (
       <Link
         to={`/projetos/${project.slug}`}
-        className="group relative block aspect-[203/268] overflow-hidden rounded-2xl bg-brand-black shadow-[0_14px_34px_rgba(23,23,23,0.14)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(23,23,23,0.22)]"
+        className="group relative block aspect-[203/268] overflow-hidden rounded-2xl bg-[#171717] shadow-[0_14px_34px_rgba(23,23,23,0.14)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(23,23,23,0.22)]"
       >
         <img
           src={project.coverImage}
@@ -26,10 +26,10 @@ export function ProjectCard({ project, variant = 'landscape' }: ProjectCardProps
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
         />
-        <span className="absolute left-3.5 top-3.5 rounded-lg bg-white/88 px-2.5 py-1 text-[11px] font-semibold text-brand-black backdrop-blur-md">
+        <span className="absolute left-3.5 top-3.5 rounded-lg bg-white/88 px-2.5 py-1 text-[11px] font-semibold text-[#171717] backdrop-blur-md">
           {project.category}
         </span>
-        <span className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-white text-brand-black transition-transform duration-300 group-hover:scale-110 group-hover:bg-brand-blue group-hover:text-white">
+        <span className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#171717] transition-transform duration-300 group-hover:scale-110 group-hover:bg-brand-blue group-hover:text-white">
           <ArrowUpRight className="h-4 w-4" />
         </span>
         <div className="absolute inset-x-4 bottom-4 text-white">
@@ -51,7 +51,7 @@ export function ProjectCard({ project, variant = 'landscape' }: ProjectCardProps
   return (
     <Link
       to={`/projetos/${project.slug}`}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-brand-grey-light bg-white transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
+      className="group flex flex-col overflow-hidden rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-brand-grey-light">
         <img
@@ -62,10 +62,10 @@ export function ProjectCard({ project, variant = 'landscape' }: ProjectCardProps
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute left-4 top-4 flex items-center gap-2">
-          <span className="rounded-full bg-brand-black/80 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+          <span className="rounded-full bg-[#171717]/85 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
             {project.category}
           </span>
-          <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-brand-black backdrop-blur-sm">
+          <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-[#171717] backdrop-blur-sm">
             {project.stage}
           </span>
         </div>

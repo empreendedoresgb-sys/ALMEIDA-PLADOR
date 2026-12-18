@@ -30,7 +30,7 @@ export function AboutPage() {
         {/* Promotor, Missão e Visão */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <div className="rounded-3xl border border-brand-grey-light bg-white p-7 space-y-4">
+            <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-7 space-y-4">
               <span className="inline-block rounded-full bg-brand-blue-tint px-3 py-1 text-xs font-semibold text-brand-blue">
                 Enquadramento e Liderança
               </span>
@@ -49,13 +49,13 @@ export function AboutPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-brand-grey-light bg-white p-6">
+              <div className="rounded-2xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6">
                 <h3 className="font-display text-base font-semibold text-brand-blue">Missão</h3>
                 <p className="mt-2 text-sm leading-relaxed text-brand-grey-muted">
                   {content.brand.mission}
                 </p>
               </div>
-              <div className="rounded-2xl border border-brand-grey-light bg-white p-6">
+              <div className="rounded-2xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6">
                 <h3 className="font-display text-base font-semibold text-brand-blue">Visão</h3>
                 <p className="mt-2 text-sm leading-relaxed text-brand-grey-muted">
                   {content.brand.vision}
@@ -65,14 +65,14 @@ export function AboutPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-3xl border border-brand-grey-light bg-white p-3 shadow-lg">
+            <div className="overflow-hidden rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-3 shadow-lg">
               <img
-                src="/media/moradia-04.jpg"
-                alt="Execução em obra de teto falso com integração técnica"
+                src="/media/promotor-nandinho.jpg"
+                alt="Nandinho de Almeida — Promotor e Montador Especializado da ALMEIDA PLADUR em obra"
                 className="aspect-[4/3] w-full rounded-2xl object-cover"
               />
               <p className="px-3 pt-3 pb-1 text-xs text-brand-grey-muted">
-                Registo de obra — execução de teto rebaixado e caixa técnica em placa hidrófuga.
+                Nandinho de Almeida — Promotor e Montador Especializado da ALMEIDA PLADUR em obra.
               </p>
             </div>
           </div>
@@ -85,7 +85,7 @@ export function AboutPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {MANIFESTO_PILLARS.map((p) => (
-              <div key={p.code} className="rounded-2xl border border-brand-grey-light bg-white p-6">
+              <div key={p.code} className="rounded-2xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6">
                 <span className="text-xs font-mono font-semibold text-brand-blue">{p.code}</span>
                 <h3 className="mt-2 font-display text-lg font-semibold text-brand-black">
                   {p.title}
@@ -100,7 +100,7 @@ export function AboutPage() {
 
         {/* Impacto Social, Sustentabilidade e Parcerias */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="rounded-3xl border border-brand-grey-light bg-white p-7 space-y-4">
+          <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-7 space-y-4">
             <ShieldCheck className="h-6 w-6 text-brand-blue" />
             <h3 className="font-display text-xl font-semibold text-brand-black">Impacto Social</h3>
             <ul className="space-y-2 text-sm text-brand-grey-muted">
@@ -119,7 +119,7 @@ export function AboutPage() {
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-brand-grey-light bg-white p-7 space-y-4">
+          <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-7 space-y-4">
             <Leaf className="h-6 w-6 text-brand-blue" />
             <h3 className="font-display text-xl font-semibold text-brand-black">Sustentabilidade</h3>
             <ul className="space-y-2 text-sm text-brand-grey-muted">
@@ -138,7 +138,7 @@ export function AboutPage() {
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-brand-grey-light bg-brand-black text-white p-7 space-y-4">
+          <div className="rounded-3xl border border-brand-grey-light bg-[#171717] text-white p-7 space-y-4">
             <Handshake className="h-6 w-6 text-brand-blue" />
             <h3 className="font-display text-xl font-semibold">Parcerias & Arquitetos</h3>
             <p className="text-sm text-white/80 leading-relaxed">

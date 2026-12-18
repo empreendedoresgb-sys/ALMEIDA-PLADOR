@@ -19,7 +19,7 @@ export function CookiesPage() {
           </h1>
         </header>
 
-        <div className="rounded-3xl border border-brand-grey-light bg-white p-7 sm:p-10 space-y-6 text-sm leading-relaxed text-brand-grey-muted">
+        <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-7 sm:p-10 space-y-6 text-sm leading-relaxed text-brand-grey-muted">
           <section className="space-y-2">
             <h2 className="font-display text-lg font-semibold text-brand-black">
               1. O que são cookies e armazenamento local?

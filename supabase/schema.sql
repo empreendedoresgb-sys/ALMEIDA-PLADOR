@@ -235,3 +235,15 @@ create policy "Authorized admins delete non-owner admin_users"
 insert into storage.buckets (id, name, public)
 values ('quote-uploads', 'quote-uploads', false)
 on conflict (id) do nothing;
+
+-- Colunas de atribuição de funil e CRM (idempotente para bases existentes)
+alter table public.quote_requests
+  add column if not exists lead_source text not null default 'Website',
+  add column if not exists utm_campaign text,
+  add column if not exists utm_medium text,
+  add column if not exists referrer text;
+
+alter table public.contact_messages
+  add column if not exists lead_source text not null default 'Website',
+  add column if not exists utm_campaign text,
+  add column if not exists utm_medium text;

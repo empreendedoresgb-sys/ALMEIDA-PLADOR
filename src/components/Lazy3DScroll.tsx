@@ -9,7 +9,7 @@ function Section3DSkeleton() {
     <section
       id="modelo-3d"
       aria-label="A carregar modelo arquitetónico 3D"
-      className="relative bg-brand-black text-white py-16 lg:py-0 min-h-[600px] lg:min-h-screen flex items-center"
+      className="relative bg-[#171717] text-white py-16 lg:py-0 min-h-[600px] lg:min-h-screen flex items-center"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

@@ -321,7 +321,7 @@ export function Architectural3DScroll() {
       ref={sectionRef}
       id="modelo-3d"
       aria-label="Modelo arquitetónico 3D em camadas de pladur"
-      className="relative bg-brand-black text-white py-16 lg:py-0 lg:min-h-screen flex items-center overflow-hidden"
+      className="relative bg-[#171717] text-white py-16 lg:py-0 lg:min-h-screen flex items-center overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-14 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

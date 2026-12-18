@@ -79,7 +79,9 @@ export function BrandLogo({
         {imgEl}
       </span>
     ) : (
-      imgEl
+      <span className="inline-flex items-center transition-colors dark:rounded-xl dark:bg-white/95 dark:px-3 dark:py-1.5 dark:shadow-sm">
+        {imgEl}
+      </span>
     );
 
   if (!editMode || !editable) {

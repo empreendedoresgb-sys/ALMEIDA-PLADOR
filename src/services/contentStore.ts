@@ -50,7 +50,7 @@ export const DEFAULT_COPY = {
   manifestoEyebrow: 'Manifesto ALMEIDA PLADUR',
   manifestoTitle: 'A qualidade de um espaço transforma a forma como vivemos.',
   aboutEyebrow: 'Sobre a Empresa',
-  aboutPhoto: '/media/moradia-01.jpg',
+  aboutPhoto: '/media/promotor-nandinho.jpg',
   servicesEyebrow: 'Especialidades Técnicas',
   servicesTitle: 'Soluções completas em pladur, isolamento e acabamentos.',
   projectsEyebrow: 'Portefólio de Trabalhos Reais',
@@ -84,6 +84,10 @@ export interface SiteContentOverrides {
     instagram?: string;
     instagramHandle?: string;
     facebook?: string;
+    tiktok?: string;
+    tiktokHandle?: string;
+    linkedin?: string;
+    linkedinHandle?: string;
   };
   copy?: Partial<typeof DEFAULT_COPY>;
   heroSlides?: Record<number, Partial<HeroSlideData>>;
@@ -125,6 +129,10 @@ export interface ResolvedSiteContent {
     instagram: string;
     instagramHandle: string;
     facebook: string;
+    tiktok: string;
+    tiktokHandle: string;
+    linkedin: string;
+    linkedinHandle: string;
   };
   copy: typeof DEFAULT_COPY;
   heroSlides: HeroSlideData[];
@@ -164,6 +172,10 @@ const overridesSchema = z.object({
       instagram: z.string().optional(),
       instagramHandle: z.string().optional(),
       facebook: z.string().optional(),
+      tiktok: z.string().optional(),
+      tiktokHandle: z.string().optional(),
+      linkedin: z.string().optional(),
+      linkedinHandle: z.string().optional(),
     })
     .optional(),
   copy: z.record(z.string()).optional(),
@@ -292,6 +304,10 @@ export function resolveSiteContent(
       instagram: overrides.contacts?.instagram?.trim() || CONTACTS.instagram,
       instagramHandle: overrides.contacts?.instagramHandle?.trim() || CONTACTS.instagramHandle,
       facebook: overrides.contacts?.facebook?.trim() || CONTACTS.facebook,
+      tiktok: overrides.contacts?.tiktok?.trim() || CONTACTS.tiktok,
+      tiktokHandle: overrides.contacts?.tiktokHandle?.trim() || CONTACTS.tiktokHandle,
+      linkedin: overrides.contacts?.linkedin?.trim() || CONTACTS.linkedin,
+      linkedinHandle: overrides.contacts?.linkedinHandle?.trim() || CONTACTS.linkedinHandle,
     },
     copy: {
       ...DEFAULT_COPY,

@@ -78,7 +78,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-2 inline-flex rounded-full border border-brand-black px-5 py-2 text-xs font-semibold text-brand-black hover:bg-brand-black hover:text-white transition-colors"
+          className="mt-2 inline-flex rounded-full border border-brand-black px-5 py-2 text-xs font-semibold text-brand-black hover:bg-[#171717] hover:text-white dark:hover:bg-brand-blue transition-colors"
         >
           Enviar nova mensagem
         </button>
@@ -112,7 +112,7 @@ export function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="O seu nome"
-            className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
           />
           {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
         </div>
@@ -127,7 +127,7 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="nome@exemplo.pt"
-            className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
           />
           {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
         </div>
@@ -145,7 +145,7 @@ export function ContactForm() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+351 ..."
-            className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
           />
         </div>
         <div>
@@ -159,7 +159,7 @@ export function ContactForm() {
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="Ex.: Esclarecimento técnico ou visita"
-            className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
           />
           {errors.subject && <p className="mt-1 text-xs text-red-600">{errors.subject}</p>}
         </div>
@@ -176,7 +176,7 @@ export function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Descreva a sua questão ou projeto..."
-          className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+          className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
         />
         {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
       </div>

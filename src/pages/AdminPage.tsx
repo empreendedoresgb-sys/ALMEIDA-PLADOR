@@ -20,10 +20,12 @@ import {
   ShieldCheck,
   Sparkles,
   Trash2,
+  TrendingUp,
   Upload,
   UserPlus,
   Users,
 } from 'lucide-react';
+import { CrmFunnelPanel } from '../components/CrmFunnelPanel';
 import { EN_STANDARDS, QUOTE_STATUSES, type QuoteStatus } from '../data/site';
 import { PROJECT_CATEGORIES, type ProjectCategory, type ProjectItem } from '../data/projects';
 import { useSiteContent } from '../context/SiteContentContext';
@@ -57,6 +59,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 type AdminModule =
   | 'editor'
   | 'administradores'
+  | 'crm'
   | 'dashboard'
   | 'clientes'
   | 'orcamentos'
@@ -71,6 +74,7 @@ type AdminModule =
 const MODULES: { id: AdminModule; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'editor', label: 'Editor Rápido', icon: Sparkles },
   { id: 'administradores', label: 'Administradores', icon: ShieldCheck },
+  { id: 'crm', label: 'CRM & Funil', icon: TrendingUp },
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'clientes', label: 'Clientes', icon: Users },
   { id: 'orcamentos', label: 'Pedidos de Orçamento', icon: ClipboardList },
@@ -144,6 +148,8 @@ export function AdminPage() {
     email: content.contacts.email,
     instagram: content.contacts.instagram,
     facebook: content.contacts.facebook,
+    tiktok: content.contacts.tiktok,
+    linkedin: content.contacts.linkedin,
   }));
   const [infoSavedMsg, setInfoSavedMsg] = useState<string | null>(null);
   const [backupMsg, setBackupMsg] = useState<string | null>(null);
@@ -181,6 +187,8 @@ export function AdminPage() {
       email: content.contacts.email,
       instagram: content.contacts.instagram,
       facebook: content.contacts.facebook,
+      tiktok: content.contacts.tiktok,
+      linkedin: content.contacts.linkedin,
     });
   }, [content.brand, content.contacts]);
 
@@ -334,6 +342,8 @@ export function AdminPage() {
         email: infoForm.email,
         instagram: infoForm.instagram,
         facebook: infoForm.facebook,
+        tiktok: infoForm.tiktok,
+        linkedin: infoForm.linkedin,
       },
     }));
     if (ok) {
@@ -423,7 +433,7 @@ export function AdminPage() {
   if (!isAdminAuthenticated) {
     return (
       <div className="pt-32 pb-24 px-4">
-        <div className="mx-auto max-w-md rounded-3xl border border-brand-grey-light bg-white p-8 shadow-xl space-y-6">
+        <div className="mx-auto max-w-md rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-8 shadow-xl space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-blue-tint text-brand-blue">
               <Lock className="h-5 w-5" />
@@ -467,7 +477,7 @@ export function AdminPage() {
                 value={authEmail}
                 onChange={(e) => setAuthEmail(e.target.value)}
                 required
-                className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
               />
             </div>
 
@@ -484,7 +494,7 @@ export function AdminPage() {
                 onChange={(e) => setAuthPassword(e.target.value)}
                 required
                 placeholder={supabaseMode ? '••••••••' : `Demo: ${DEMO_PASS}`}
-                className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
               />
             </div>
 
@@ -492,7 +502,7 @@ export function AdminPage() {
 
             <button
               type="submit"
-              className="w-full rounded-full bg-brand-black py-3 text-sm font-semibold text-white hover:bg-brand-blue transition-colors"
+              className="w-full rounded-full bg-[#171717] dark:bg-brand-blue py-3 text-sm font-semibold text-white hover:bg-brand-blue transition-colors"
             >
               Entrar no Painel
             </button>
@@ -506,7 +516,7 @@ export function AdminPage() {
     <div className="pt-24 pb-20 bg-brand-ivory min-h-screen">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         {/* Topbar with 1-Click Site Edit CTA */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand-grey-light bg-white px-6 py-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand-grey-light bg-white dark:bg-[#151a22] px-6 py-4">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-blue">
               Acesso Restrito · {supabaseMode ? 'Supabase Ligado' : 'Sandbox Local'} ·{' '}
@@ -550,7 +560,7 @@ export function AdminPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Sidebar */}
-          <aside className="lg:col-span-3 rounded-3xl border border-brand-grey-light bg-white p-3 space-y-1">
+          <aside className="lg:col-span-3 rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-3 space-y-1">
             {MODULES.map((mod) => {
               const Icon = mod.icon;
               const active = activeModule === mod.id;
@@ -572,8 +582,10 @@ export function AdminPage() {
 
           {/* Main Workspace */}
           <div className="lg:col-span-9 space-y-6">
+            {activeModule === 'crm' && <CrmFunnelPanel quotes={quotes} onRefresh={loadAll} />}
+
             {activeModule === 'administradores' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-6">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-6">
                 <div>
                   <h2 className="font-display text-xl font-semibold text-brand-black">
                     Gestão de Administradores Autorizados ({authorizedAdmins.length})
@@ -599,7 +611,7 @@ export function AdminPage() {
                       onChange={(e) => setNewAdminName(e.target.value)}
                       placeholder="Ex.: Equipa Técnica"
                       required
-                      className="w-full rounded-xl border border-brand-grey-light bg-white px-3.5 py-2.5"
+                      className="w-full rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3.5 py-2.5"
                     />
                   </div>
                   <div>
@@ -613,7 +625,7 @@ export function AdminPage() {
                       onChange={(e) => setNewAdminEmail(e.target.value)}
                       placeholder="nome@almeidapladur.pt"
                       required
-                      className="w-full rounded-xl border border-brand-grey-light bg-white px-3.5 py-2.5"
+                      className="w-full rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3.5 py-2.5"
                     />
                   </div>
                   <div className="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
@@ -645,7 +657,7 @@ export function AdminPage() {
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase ${
                               adm.role === 'owner'
-                                ? 'bg-brand-black text-white'
+                                ? 'bg-[#171717] dark:bg-brand-blue text-white'
                                 : 'bg-brand-blue-tint text-brand-blue'
                             }`}
                           >
@@ -730,7 +742,7 @@ export function AdminPage() {
             {activeModule === 'editor' && (
               <div className="space-y-6">
                 {/* Logos */}
-                <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-5">
+                <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h2 className="font-display text-xl font-semibold text-brand-black">
@@ -783,7 +795,7 @@ export function AdminPage() {
                                 logos: { ...p.logos, horizontal: undefined },
                               }))
                             }
-                            className="inline-flex items-center gap-1 rounded-full border border-brand-grey-light bg-white px-3 py-1.5 text-xs font-medium"
+                            className="inline-flex items-center gap-1 rounded-full border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3 py-1.5 text-xs font-medium"
                           >
                             <RotateCcw className="h-3 w-3" />
                             <span>Restaurar original</span>
@@ -828,7 +840,7 @@ export function AdminPage() {
                                 logos: { ...p.logos, stacked: undefined },
                               }))
                             }
-                            className="inline-flex items-center gap-1 rounded-full border border-brand-grey-light bg-white px-3 py-1.5 text-xs font-medium"
+                            className="inline-flex items-center gap-1 rounded-full border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3 py-1.5 text-xs font-medium"
                           >
                             <RotateCcw className="h-3 w-3" />
                             <span>Restaurar original</span>
@@ -847,7 +859,7 @@ export function AdminPage() {
                 </div>
 
                 {/* Company & Contact Info */}
-                <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-5">
+                <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-5">
                   <h2 className="font-display text-xl font-semibold text-brand-black">
                     Informações Gerais e Contactos
                   </h2>
@@ -864,6 +876,8 @@ export function AdminPage() {
                       { id: 'ed-email', key: 'email', label: 'Email oficial' },
                       { id: 'ed-ig', key: 'instagram', label: 'URL Instagram' },
                       { id: 'ed-fb', key: 'facebook', label: 'URL Facebook' },
+                      { id: 'ed-tiktok', key: 'tiktok', label: 'URL TikTok' },
+                      { id: 'ed-linkedin', key: 'linkedin', label: 'URL LinkedIn' },
                     ].map((field) => (
                       <div key={field.id}>
                         <label htmlFor={field.id} className="block font-semibold text-brand-black mb-1">
@@ -876,7 +890,7 @@ export function AdminPage() {
                           onChange={(e) =>
                             setInfoForm((prev) => ({ ...prev, [field.key]: e.target.value }))
                           }
-                          className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/40 px-3.5 py-2.5 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                          className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/40 px-3.5 py-2.5 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                         />
                       </div>
                     ))}
@@ -895,7 +909,7 @@ export function AdminPage() {
                 </div>
 
                 {/* Backup & Reset */}
-                <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-4">
+                <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="font-display text-xl font-semibold text-brand-black">
                       Backup & Restauro
@@ -908,7 +922,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={handleDownloadBackup}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-brand-black px-4 py-2 text-xs font-semibold text-white hover:bg-brand-blue"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] dark:bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-blue"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Exportar Backup (.json)</span>
@@ -958,7 +972,7 @@ export function AdminPage() {
                   ].map((card) => (
                     <div
                       key={card.label}
-                      className="rounded-2xl border border-brand-grey-light bg-white p-5"
+                      className="rounded-2xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-5"
                     >
                       <span className="text-xs text-brand-grey-muted">{card.label}</span>
                       <p className="mt-2 font-display text-3xl font-semibold text-brand-black">
@@ -968,7 +982,7 @@ export function AdminPage() {
                   ))}
                 </div>
 
-                <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-3">
+                <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-3">
                   <h2 className="font-display text-lg font-semibold text-brand-black">
                     Registo de Ações Recentes (AuditLog)
                   </h2>
@@ -995,7 +1009,7 @@ export function AdminPage() {
             )}
 
             {activeModule === 'orcamentos' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-5">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-5">
                 <h2 className="font-display text-xl font-semibold text-brand-black">
                   Pedidos de Orçamento ({quotes.length})
                 </h2>
@@ -1033,7 +1047,7 @@ export function AdminPage() {
                             onChange={(e) =>
                               void handleQuoteStatusChange(q.id, e.target.value as QuoteStatus)
                             }
-                            className="rounded-xl border border-brand-grey-light bg-white px-3 py-2 text-xs font-semibold text-brand-black"
+                            className="rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3 py-2 text-xs font-semibold text-brand-black"
                           >
                             {QUOTE_STATUSES.map((st) => (
                               <option key={st} value={st}>
@@ -1047,7 +1061,7 @@ export function AdminPage() {
                               setSelectedQuote(q);
                               setStatusNotes(q.adminNotes ?? '');
                             }}
-                            className="rounded-xl border border-brand-black px-3 py-2 text-xs font-semibold text-brand-black hover:bg-brand-black hover:text-white"
+                            className="rounded-xl border border-brand-black px-3 py-2 text-xs font-semibold text-brand-black hover:bg-[#171717] hover:text-white dark:hover:bg-brand-blue"
                           >
                             Detalhes
                           </button>
@@ -1087,7 +1101,7 @@ export function AdminPage() {
                         value={statusNotes}
                         onChange={(e) => setStatusNotes(e.target.value)}
                         placeholder="Notas internas de visita ou orçamento..."
-                        className="flex-1 rounded-xl border border-brand-grey-light bg-white px-3 py-2 text-xs"
+                        className="flex-1 rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3 py-2 text-xs"
                       />
                       <button
                         type="button"
@@ -1105,7 +1119,7 @@ export function AdminPage() {
             )}
 
             {activeModule === 'clientes' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-4">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-4">
                 <h2 className="font-display text-xl font-semibold text-brand-black">
                   Clientes ({clients.length})
                 </h2>
@@ -1134,7 +1148,7 @@ export function AdminPage() {
             )}
 
             {activeModule === 'projetos' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-6">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-6">
                 <h2 className="font-display text-xl font-semibold text-brand-black">
                   Projetos Publicados ({content.projects.length})
                 </h2>
@@ -1147,13 +1161,13 @@ export function AdminPage() {
                     value={pTitle}
                     onChange={(e) => setPTitle(e.target.value)}
                     placeholder="Título do novo projeto"
-                    className="rounded-xl border border-brand-grey-light bg-white px-3.5 py-2.5 text-xs"
+                    className="rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3.5 py-2.5 text-xs"
                     required
                   />
                   <select
                     value={pCategory}
                     onChange={(e) => setPCategory(e.target.value as ProjectCategory)}
-                    className="rounded-xl border border-brand-grey-light bg-white px-3.5 py-2.5 text-xs"
+                    className="rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3.5 py-2.5 text-xs"
                   >
                     {PROJECT_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -1166,7 +1180,7 @@ export function AdminPage() {
                     value={pSummary}
                     onChange={(e) => setPSummary(e.target.value)}
                     placeholder="Resumo técnico da intervenção"
-                    className="sm:col-span-2 rounded-xl border border-brand-grey-light bg-white px-3.5 py-2.5 text-xs"
+                    className="sm:col-span-2 rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3.5 py-2.5 text-xs"
                     required
                   />
                   <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
@@ -1262,7 +1276,7 @@ export function AdminPage() {
             )}
 
             {activeModule === 'galeria' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-4">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-4">
                 <h2 className="font-display text-xl font-semibold text-brand-black">
                   Galeria de Registos de Obra
                 </h2>
@@ -1282,7 +1296,7 @@ export function AdminPage() {
             )}
 
             {activeModule === 'servicos' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-4">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-4">
                 <h2 className="font-display text-xl font-semibold text-brand-black">
                   Serviços Ativos ({content.services.length})
                 </h2>
@@ -1300,7 +1314,7 @@ export function AdminPage() {
                             alt={s.title}
                             className="aspect-[16/10] w-full rounded-xl object-cover border border-brand-grey-light"
                           />
-                          <label className="inline-flex w-full justify-center items-center gap-1 rounded-full bg-brand-black px-3 py-1.5 text-[11px] font-semibold text-white cursor-pointer hover:bg-brand-blue">
+                          <label className="inline-flex w-full justify-center items-center gap-1 rounded-full bg-[#171717] dark:bg-brand-blue px-3 py-1.5 text-[11px] font-semibold text-white cursor-pointer hover:bg-brand-blue">
                             <Camera className="h-3 w-3" />
                             <span>Trocar foto</span>
                             <input
@@ -1336,7 +1350,7 @@ export function AdminPage() {
                               }))
                             }
                             aria-label={`Título do serviço ${s.number}`}
-                            className="w-full rounded-xl border border-brand-grey-light bg-white px-3 py-2 font-semibold text-sm text-brand-black"
+                            className="w-full rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3 py-2 font-semibold text-sm text-brand-black"
                           />
                           <textarea
                             rows={2}
@@ -1348,7 +1362,7 @@ export function AdminPage() {
                               }))
                             }
                             aria-label={`Resumo do serviço ${s.number}`}
-                            className="w-full rounded-xl border border-brand-grey-light bg-white px-3 py-2 text-xs text-brand-grey-muted"
+                            className="w-full rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3 py-2 text-xs text-brand-grey-muted"
                           />
                           <div className="flex items-center gap-3">
                             <button
@@ -1385,7 +1399,7 @@ export function AdminPage() {
             )}
 
             {activeModule === 'testemunhos' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-6">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-6">
                 <h2 className="font-display text-xl font-semibold text-brand-black">
                   Gestão de Testemunhos Autorizados ({testimonials.length})
                 </h2>
@@ -1398,7 +1412,7 @@ export function AdminPage() {
                     value={tAuthor}
                     onChange={(e) => setTAuthor(e.target.value)}
                     placeholder="Nome autorizado do cliente"
-                    className="rounded-xl border border-brand-grey-light bg-white px-3.5 py-2.5 text-xs"
+                    className="rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3.5 py-2.5 text-xs"
                     required
                   />
                   <input
@@ -1406,14 +1420,14 @@ export function AdminPage() {
                     value={tContext}
                     onChange={(e) => setTContext(e.target.value)}
                     placeholder="Tipo de obra (ex.: Remodelação no Porto)"
-                    className="rounded-xl border border-brand-grey-light bg-white px-3.5 py-2.5 text-xs"
+                    className="rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3.5 py-2.5 text-xs"
                   />
                   <textarea
                     rows={2}
                     value={tQuote}
                     onChange={(e) => setTQuote(e.target.value)}
                     placeholder="Testemunho autorizado"
-                    className="sm:col-span-2 rounded-xl border border-brand-grey-light bg-white px-3.5 py-2.5 text-xs"
+                    className="sm:col-span-2 rounded-xl border border-brand-grey-light bg-white dark:bg-[#1c2330] px-3.5 py-2.5 text-xs"
                     required
                   />
                   <button
@@ -1477,7 +1491,7 @@ export function AdminPage() {
             )}
 
             {activeModule === 'mensagens' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-4">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-4">
                 <h2 className="font-display text-xl font-semibold text-brand-black">
                   Mensagens de Contacto ({messages.length})
                 </h2>
@@ -1518,7 +1532,7 @@ export function AdminPage() {
             )}
 
             {activeModule === 'documentos' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-4">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-4">
                 <h2 className="font-display text-xl font-semibold text-brand-black">
                   Normas Técnicas & Documentação de Referência
                 </h2>
@@ -1535,7 +1549,7 @@ export function AdminPage() {
             )}
 
             {activeModule === 'configuracoes' && (
-              <div className="rounded-3xl border border-brand-grey-light bg-white p-6 space-y-5">
+              <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 space-y-5">
                 <h2 className="font-display text-xl font-semibold text-brand-black">
                   Configurações Institucionais
                 </h2>

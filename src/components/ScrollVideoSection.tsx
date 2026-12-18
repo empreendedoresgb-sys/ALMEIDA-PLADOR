@@ -190,7 +190,7 @@ export function ScrollVideoSection() {
           </p>
         </div>
 
-        <div className="relative overflow-hidden rounded-3xl border border-brand-grey-light bg-brand-black shadow-2xl aspect-[16/9] max-h-[72vh] w-full">
+        <div className="relative overflow-hidden rounded-3xl border border-brand-grey-light bg-[#171717] shadow-2xl aspect-[16/9] max-h-[72vh] w-full">
           {!useFallbackMode ? (
             <video
               ref={videoRef}

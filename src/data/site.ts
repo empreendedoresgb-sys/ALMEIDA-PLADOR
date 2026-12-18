@@ -35,7 +35,31 @@ export const CONTACTS = {
   instagram: 'https://www.instagram.com/almeida_pladur/',
   instagramHandle: '@almeida_pladur',
   facebook: 'https://www.facebook.com/profile.php?id=61584375751847',
+  tiktok: '',
+  tiktokHandle: '@almeida_pladur',
+  linkedin: '',
+  linkedinHandle: 'ALMEIDA PLADUR',
 } as const;
+
+export const DEFAULT_WHATSAPP_MESSAGE =
+  'Olá ALMEIDA PLADUR, gostaria de obter mais informações ou pedir um orçamento.';
+
+export const DEFAULT_EMAIL_SUBJECT = 'Pedido de Orçamento — ALMEIDA PLADUR';
+
+export function buildWhatsAppUrl(baseHref: string, message = DEFAULT_WHATSAPP_MESSAGE): string {
+  const cleanBase = baseHref.split('?')[0];
+  return `${cleanBase}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildMailtoUrl(
+  baseHref: string,
+  subject = DEFAULT_EMAIL_SUBJECT,
+  body = DEFAULT_WHATSAPP_MESSAGE,
+): string {
+  const cleanBase = baseHref.split('?')[0];
+  const params = new URLSearchParams({ subject, body });
+  return `${cleanBase}?${params.toString().replace(/\+/g, '%20')}`;
+}
 
 export const NAV_LINKS = [
   { label: 'Sobre', to: '/sobre' },

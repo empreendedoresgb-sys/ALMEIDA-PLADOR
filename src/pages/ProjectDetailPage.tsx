@@ -47,7 +47,7 @@ export function ProjectDetailPage() {
   const currentImage = project.gallery[activeImgIdx] ?? project.coverImage;
 
   return (
-    <div className="relative bg-white pb-24">
+    <div className="relative bg-white dark:bg-[#141922] pb-24">
       {/* Signature subtle header band adapted from reference detail layout */}
       <div className="h-48 sm:h-56 w-full bg-brand-ivory border-b border-brand-grey-light" />
 
@@ -75,7 +75,7 @@ export function ProjectDetailPage() {
                 alt={`${project.title} — imagem ${activeImgIdx + 1}`}
                 className="h-full w-full object-cover"
               />
-              <span className="absolute left-4 top-4 rounded-full bg-brand-black/80 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+              <span className="absolute left-4 top-4 rounded-full bg-[#171717]/80 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
                 {project.stage}
               </span>
               <button
@@ -135,7 +135,7 @@ export function ProjectDetailPage() {
                 {project.servicesUsed.map((srv) => (
                   <span
                     key={srv}
-                    className="rounded-full border border-brand-grey-light bg-white px-3 py-1 text-xs font-medium text-brand-black"
+                    className="rounded-full border border-brand-grey-light bg-white dark:bg-[#151a22] px-3 py-1 text-xs font-medium text-brand-black"
                   >
                     {srv}
                   </span>
@@ -167,7 +167,7 @@ export function ProjectDetailPage() {
               </Link>
               <Link
                 to="/projetos"
-                className="flex items-center justify-center gap-2 rounded-full border border-brand-grey-light bg-white px-6 py-2.5 text-xs font-semibold text-brand-black hover:border-brand-black"
+                className="flex items-center justify-center gap-2 rounded-full border border-brand-grey-light bg-white dark:bg-[#151a22] px-6 py-2.5 text-xs font-semibold text-brand-black hover:border-brand-black"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Ver todos os projetos</span>
@@ -204,7 +204,7 @@ export function ProjectDetailPage() {
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label="Fechar visualização"
-            className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-black"
+            className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#171717]"
           >
             <X className="h-5 w-5" />
           </button>

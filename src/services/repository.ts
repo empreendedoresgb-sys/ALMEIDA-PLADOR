@@ -1,7 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { CONTACTS, BRAND, type QuoteStatus } from '../data/site';
 import { PROJECTS, type ProjectItem } from '../data/projects';
+import { getStoredAttribution, type LeadSource } from '../lib/attribution';
 import type { ContactMessageInput, QuoteRequestInput } from '../lib/validation';
+import { dispatchCrmEvent } from './crmAdapter';
 
 export interface QuoteRecord {
   id: string;
@@ -19,6 +21,10 @@ export interface QuoteRecord {
   photoNames: string[];
   status: QuoteStatus;
   adminNotes?: string;
+  source?: LeadSource;
+  utmCampaign?: string;
+  utmMedium?: string;
+  referrer?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -31,6 +37,9 @@ export interface MessageRecord {
   subject: string;
   message: string;
   isRead: boolean;
+  source?: LeadSource;
+  utmCampaign?: string;
+  utmMedium?: string;
   createdAt: string;
 }
 
@@ -224,6 +233,10 @@ export async function getQuotes(): Promise<QuoteRecord[]> {
         photoNames: Array.isArray(row.photo_urls) ? row.photo_urls : [],
         status: row.status as QuoteStatus,
         adminNotes: row.admin_notes ?? undefined,
+        source: (row.lead_source as LeadSource | undefined) ?? 'Website',
+        utmCampaign: row.utm_campaign ?? undefined,
+        utmMedium: row.utm_medium ?? undefined,
+        referrer: row.referrer ?? undefined,
         createdAt: row.created_at,
         updatedAt: row.updated_at,
       }));
@@ -235,8 +248,12 @@ export async function getQuotes(): Promise<QuoteRecord[]> {
 export async function createQuote(
   input: QuoteRequestInput,
   photoNames: string[] = [],
+  sourceOverride?: LeadSource,
 ): Promise<QuoteRecord> {
   const now = new Date().toISOString();
+  const attr = getStoredAttribution();
+  const leadSource = sourceOverride ?? attr.source ?? 'Website';
+
   const record: QuoteRecord = {
     id: generateId('orc'),
     referenceCode: generateReferenceCode(),
@@ -252,6 +269,10 @@ export async function createQuote(
     desiredTimeline: input.desiredTimeline || undefined,
     photoNames,
     status: 'Novo',
+    source: leadSource,
+    utmCampaign: attr.utmCampaign,
+    utmMedium: attr.utmMedium,
+    referrer: attr.referrer,
     createdAt: now,
     updatedAt: now,
   };
@@ -273,6 +294,10 @@ export async function createQuote(
       photo_urls: photoNames,
       status: 'Novo',
       gdpr_consent: true,
+      lead_source: record.source ?? 'Website',
+      utm_campaign: record.utmCampaign ?? null,
+      utm_medium: record.utmMedium ?? null,
+      referrer: record.referrer ?? null,
     });
     if (error) {
       throw new Error('Não foi possível registar o pedido no servidor. Tente novamente ou contacte por telefone.');
@@ -281,7 +306,29 @@ export async function createQuote(
 
   const existing = readStorage<QuoteRecord[]>(STORAGE_KEYS.quotes, []);
   writeStorage(STORAGE_KEYS.quotes, [record, ...existing]);
-  appendAuditLog('CREATE', 'quote_requests', `Novo pedido ${record.referenceCode} (${record.service})`, record.id);
+  appendAuditLog(
+    'CREATE',
+    'quote_requests',
+    `Novo pedido ${record.referenceCode} (${record.service} · Origem: ${leadSource})`,
+    record.id,
+  );
+  void dispatchCrmEvent('lead.created', {
+    id: record.id,
+    referenceCode: record.referenceCode,
+    name: record.name,
+    email: record.email,
+    phone: record.phone,
+    location: record.location,
+    propertyType: record.propertyType,
+    service: record.service,
+    areaM2: record.areaM2,
+    desiredTimeline: record.desiredTimeline,
+    status: record.status,
+    source: record.source,
+    utmCampaign: record.utmCampaign,
+    utmMedium: record.utmMedium,
+    createdAt: record.createdAt,
+  });
   return record;
 }
 
@@ -309,8 +356,16 @@ export async function updateQuoteStatus(
     return q;
   });
   writeStorage(STORAGE_KEYS.quotes, next);
-  if (updated) {
+  if (updated !== null) {
+    const confirmed = updated as QuoteRecord;
     appendAuditLog('UPDATE_STATUS', 'quote_requests', `Estado alterado para "${status}"`, id);
+    void dispatchCrmEvent('lead.stage_changed', {
+      id: confirmed.id,
+      referenceCode: confirmed.referenceCode,
+      status: confirmed.status,
+      source: confirmed.source ?? 'Website',
+      updatedAt: now,
+    });
   }
   return updated;
 }
@@ -331,6 +386,9 @@ export async function getMessages(): Promise<MessageRecord[]> {
         subject: row.subject,
         message: row.message,
         isRead: Boolean(row.is_read),
+        source: (row.lead_source as LeadSource | undefined) ?? 'Website',
+        utmCampaign: row.utm_campaign ?? undefined,
+        utmMedium: row.utm_medium ?? undefined,
         createdAt: row.created_at,
       }));
     }
@@ -338,7 +396,12 @@ export async function getMessages(): Promise<MessageRecord[]> {
   return readStorage<MessageRecord[]>(STORAGE_KEYS.messages, []);
 }
 
-export async function createMessage(input: ContactMessageInput): Promise<MessageRecord> {
+export async function createMessage(
+  input: ContactMessageInput,
+  sourceOverride?: LeadSource,
+): Promise<MessageRecord> {
+  const attr = getStoredAttribution();
+  const leadSource = sourceOverride ?? attr.source ?? 'Website';
   const record: MessageRecord = {
     id: generateId('msg'),
     name: input.name,
@@ -347,6 +410,9 @@ export async function createMessage(input: ContactMessageInput): Promise<Message
     subject: input.subject,
     message: input.message,
     isRead: false,
+    source: leadSource,
+    utmCampaign: attr.utmCampaign,
+    utmMedium: attr.utmMedium,
     createdAt: new Date().toISOString(),
   };
 
@@ -358,6 +424,9 @@ export async function createMessage(input: ContactMessageInput): Promise<Message
       phone: record.phone ?? null,
       subject: record.subject,
       message: record.message,
+      lead_source: record.source ?? 'Website',
+      utm_campaign: record.utmCampaign ?? null,
+      utm_medium: record.utmMedium ?? null,
     });
     if (error) {
       throw new Error('Não foi possível enviar a mensagem no momento. Utilize o contacto telefónico ou WhatsApp.');
@@ -366,7 +435,22 @@ export async function createMessage(input: ContactMessageInput): Promise<Message
 
   const existing = readStorage<MessageRecord[]>(STORAGE_KEYS.messages, []);
   writeStorage(STORAGE_KEYS.messages, [record, ...existing]);
-  appendAuditLog('CREATE', 'contact_messages', `Mensagem recebida: ${record.subject}`, record.id);
+  appendAuditLog(
+    'CREATE',
+    'contact_messages',
+    `Mensagem recebida: ${record.subject} (Origem: ${leadSource})`,
+    record.id,
+  );
+  void dispatchCrmEvent('message.created', {
+    id: record.id,
+    name: record.name,
+    email: record.email,
+    phone: record.phone,
+    subject: record.subject,
+    source: record.source,
+    utmCampaign: record.utmCampaign,
+    createdAt: record.createdAt,
+  });
   return record;
 }
 
@@ -701,4 +785,79 @@ export async function removeAuthorizedAdmin(id: string, actorEmail: string): Pro
     id,
     actorEmail,
   );
+}
+
+export async function createSocialLead(params: {
+  name: string;
+  phone?: string;
+  email?: string;
+  source: LeadSource;
+  service: string;
+  location?: string;
+  description: string;
+}): Promise<QuoteRecord> {
+  const now = new Date().toISOString();
+  const record: QuoteRecord = {
+    id: generateId('orc'),
+    referenceCode: generateReferenceCode(),
+    name: params.name.trim(),
+    email: params.email?.trim() || 'sem-email@almeidapladur.pt',
+    phone: params.phone?.trim() || 'Contacto via Rede Social',
+    location: params.location?.trim() || BRAND.location,
+    propertyType: 'Apartamento',
+    service: params.service,
+    description: params.description.trim(),
+    photoNames: [],
+    status: 'Novo',
+    source: params.source,
+    utmCampaign: 'registo_manual_social',
+    utmMedium: 'social',
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  const sb = await getSupabaseClientAsync();
+  if (sb) {
+    const { error } = await sb.from('quote_requests').insert({
+      reference_code: record.referenceCode,
+      name: record.name,
+      email: record.email,
+      phone: record.phone,
+      location: record.location,
+      property_type: record.propertyType,
+      service: record.service,
+      description: record.description,
+      status: 'Novo',
+      gdpr_consent: true,
+      lead_source: record.source,
+      utm_campaign: record.utmCampaign,
+      utm_medium: record.utmMedium,
+    });
+    if (error) {
+      throw new Error('Não foi possível registar o lead social no servidor.');
+    }
+  }
+
+  const existing = readStorage<QuoteRecord[]>(STORAGE_KEYS.quotes, []);
+  writeStorage(STORAGE_KEYS.quotes, [record, ...existing]);
+  appendAuditLog(
+    'CREATE_SOCIAL_LEAD',
+    'quote_requests',
+    `Lead social (${params.source}): ${record.name} — ${record.referenceCode}`,
+    record.id,
+  );
+  void dispatchCrmEvent('lead.created', {
+    id: record.id,
+    referenceCode: record.referenceCode,
+    name: record.name,
+    email: record.email,
+    phone: record.phone,
+    location: record.location,
+    service: record.service,
+    status: record.status,
+    source: record.source,
+    utmCampaign: record.utmCampaign,
+    createdAt: record.createdAt,
+  });
+  return record;
 }

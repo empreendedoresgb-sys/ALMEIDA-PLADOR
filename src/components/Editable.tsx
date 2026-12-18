@@ -280,7 +280,7 @@ export function EditModeBar() {
     <div
       role="region"
       aria-label="Barra do modo de edição rápida"
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[min(94vw,680px)] rounded-2xl border border-white/20 bg-brand-black/95 px-4 py-3 text-white shadow-2xl backdrop-blur-md"
+      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[min(94vw,680px)] rounded-2xl border border-white/20 bg-[#171717]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-md"
     >
       {lastError && (
         <div className="mb-2 flex items-center justify-between rounded-xl bg-red-600/90 px-3 py-1.5 text-xs">

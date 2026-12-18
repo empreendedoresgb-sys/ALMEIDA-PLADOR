@@ -30,6 +30,11 @@ export function QuotePage() {
     return (PROPERTY_TYPES as readonly string[]).includes(q ?? '') && q ? q : PROPERTY_TYPES[0];
   }, [searchParams]);
 
+  const initialTimeline = useMemo(() => {
+    const q = searchParams.get('prazo');
+    return (TIMELINE_OPTIONS as readonly string[]).includes(q ?? '') && q ? q : TIMELINE_OPTIONS[1];
+  }, [searchParams]);
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -39,7 +44,7 @@ export function QuotePage() {
   const [areaM2, setAreaM2] = useState(searchParams.get('area') ?? '');
   const [description, setDescription] = useState('');
   const [indicativeBudget, setIndicativeBudget] = useState('');
-  const [desiredTimeline, setDesiredTimeline] = useState<string>(TIMELINE_OPTIONS[1]);
+  const [desiredTimeline, setDesiredTimeline] = useState<string>(initialTimeline);
   const [gdprConsent, setGdprConsent] = useState(false);
   const [website, setWebsite] = useState(''); // Honeypot
 
@@ -142,7 +147,7 @@ export function QuotePage() {
     );
     return (
       <div className="pt-32 pb-24 px-4">
-        <div className="mx-auto max-w-2xl rounded-3xl border border-emerald-200 bg-white p-8 sm:p-12 shadow-xl space-y-6 text-center">
+        <div className="mx-auto max-w-2xl rounded-3xl border border-emerald-200 dark:border-emerald-800/60 bg-white dark:bg-[#151a22] p-8 sm:p-12 shadow-xl space-y-6 text-center">
           <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
           <div className="space-y-2">
             <span className="inline-block rounded-full bg-brand-blue-tint px-3.5 py-1 text-xs font-mono font-semibold text-brand-blue">
@@ -185,7 +190,7 @@ export function QuotePage() {
                 setUploads([]);
                 setGdprConsent(false);
               }}
-              className="rounded-full border border-brand-black px-6 py-3 text-sm font-semibold text-brand-black hover:bg-brand-black hover:text-white transition-colors"
+              className="rounded-full border border-brand-black px-6 py-3 text-sm font-semibold text-brand-black hover:bg-[#171717] hover:text-white dark:hover:bg-brand-blue transition-colors"
             >
               Submeter novo pedido
             </button>
@@ -215,7 +220,7 @@ export function QuotePage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="lg:col-span-8 rounded-3xl border border-brand-grey-light bg-white p-6 sm:p-10 shadow-sm space-y-6"
+            className="lg:col-span-8 rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 sm:p-10 shadow-sm space-y-6"
           >
             {/* Honeypot */}
             <input
@@ -240,7 +245,7 @@ export function QuotePage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ex.: João Silva"
-                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                 />
                 {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
               </div>
@@ -255,7 +260,7 @@ export function QuotePage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nome@exemplo.pt"
-                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                 />
                 {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
               </div>
@@ -272,7 +277,7 @@ export function QuotePage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+351 9XX XXX XXX"
-                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                 />
                 {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
               </div>
@@ -287,7 +292,7 @@ export function QuotePage() {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="Ex.: Porto, Matosinhos, Braga..."
-                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                 />
                 {errors.location && <p className="mt-1 text-xs text-red-600">{errors.location}</p>}
               </div>
@@ -302,7 +307,7 @@ export function QuotePage() {
                   id="q-prop"
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value)}
-                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-3.5 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-3.5 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                 >
                   {PROPERTY_TYPES.map((pt) => (
                     <option key={pt} value={pt}>
@@ -320,7 +325,7 @@ export function QuotePage() {
                   id="q-srv"
                   value={service}
                   onChange={(e) => setService(e.target.value)}
-                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-3.5 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-3.5 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                 >
                   {SERVICES.map((s) => (
                     <option key={s.id} value={s.title}>
@@ -342,7 +347,7 @@ export function QuotePage() {
                   value={areaM2}
                   onChange={(e) => setAreaM2(e.target.value)}
                   placeholder="Ex.: 85"
-                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                 />
                 {errors.areaM2 && <p className="mt-1 text-xs text-red-600">{errors.areaM2}</p>}
               </div>
@@ -359,7 +364,7 @@ export function QuotePage() {
                   value={indicativeBudget}
                   onChange={(e) => setIndicativeBudget(e.target.value)}
                   placeholder="Ex.: A definir após visita técnica"
-                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                 />
               </div>
 
@@ -371,7 +376,7 @@ export function QuotePage() {
                   id="q-time"
                   value={desiredTimeline}
                   onChange={(e) => setDesiredTimeline(e.target.value)}
-                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-3.5 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-3.5 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
                 >
                   {TIMELINE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -392,7 +397,7 @@ export function QuotePage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Descreva divisões, tetos falsos, necessidade de isolamento térmico/acústico, sancas LED ou estado atual do espaço..."
-                className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-brand-grey-light bg-brand-ivory/50 px-4 py-3 text-sm focus:border-brand-blue focus:bg-white dark:focus:bg-[#1c2330] focus:outline-none"
               />
               {errors.description && (
                 <p className="mt-1 text-xs text-red-600">{errors.description}</p>
@@ -483,7 +488,7 @@ export function QuotePage() {
 
           {/* Info side card */}
           <aside className="lg:col-span-4 space-y-5">
-            <div className="rounded-3xl border border-brand-grey-light bg-white p-7 space-y-4">
+            <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-7 space-y-4">
               <div className="flex items-center gap-2.5 text-brand-blue">
                 <Info className="h-5 w-5" />
                 <h2 className="font-display text-lg font-semibold text-brand-black">
@@ -498,7 +503,7 @@ export function QuotePage() {
               </ol>
             </div>
 
-            <div className="rounded-3xl bg-brand-black text-white p-7 space-y-3">
+            <div className="rounded-3xl bg-[#171717] text-white p-7 space-y-3">
               <h3 className="font-display text-lg font-semibold">Prefere contacto imediato?</h3>
               <p className="text-xs leading-relaxed text-white/75">
                 Ligue ou envie fotografias diretamente pelo WhatsApp para {CONTACTS.phonePrimary}.

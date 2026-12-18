@@ -6,8 +6,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Facebook,
+  Instagram,
+  Linkedin,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -18,15 +22,22 @@ import { Lazy3DScroll } from '../components/Lazy3DScroll';
 import { ScrollVideoSection } from '../components/ScrollVideoSection';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { ProjectCard } from '../components/ProjectCard';
+import { PhotoGallery } from '../components/PhotoGallery';
+import { SalesFunnelSection } from '../components/SalesFunnelSection';
+import { SocialMediaHub } from '../components/SocialMediaHub';
+import { TikTokIcon } from '../components/SocialIcons';
 import { ContactForm } from '../components/ContactForm';
 import { BrandLogo } from '../components/BrandLogo';
 import { EditableImage, EditableText } from '../components/Editable';
 import {
+  buildMailtoUrl,
+  buildWhatsAppUrl,
   EN_STANDARDS,
   MANIFESTO_PILLARS,
   QUALITY_PILLARS,
   WORK_PROCESS_STEPS,
 } from '../data/site';
+import { buildTrackedOutboundUrl } from '../lib/attribution';
 import { PROJECT_CATEGORIES, type ProjectCategory } from '../data/projects';
 import { useSiteContent } from '../context/SiteContentContext';
 import { usePageMeta } from '../lib/usePageMeta';
@@ -101,7 +112,7 @@ export function HomePage() {
             </div>
             <Link
               to="/projetos"
-              className="inline-flex items-center gap-2 rounded-full border border-brand-black px-5 py-2 text-xs font-semibold text-brand-black transition-colors hover:bg-brand-black hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-brand-black px-5 py-2 text-xs font-semibold text-brand-black transition-colors hover:bg-[#171717] hover:text-white dark:hover:bg-brand-blue dark:hover:border-brand-blue"
             >
               <span>Ver portefólio completo</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -117,8 +128,19 @@ export function HomePage() {
       </section>
 
       {/* SECÇÃO 02 — MANIFESTO DA MARCA */}
-      <section id="manifesto" className="bg-white py-20 sm:py-28 border-y border-brand-grey-light">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+      <section
+        id="manifesto"
+        className="relative overflow-hidden bg-white dark:bg-[#141922] py-20 sm:py-28 border-y border-brand-grey-light"
+      >
+        <img
+          src="/media/service-pintura.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.07] dark:opacity-[0.10]"
+        />
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 reveal-up space-y-5">
               <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand-blue">
@@ -159,7 +181,7 @@ export function HomePage() {
               {MANIFESTO_PILLARS.map((pillar) => (
                 <div
                   key={pillar.code}
-                  className="reveal-up rounded-2xl border border-brand-grey-light bg-brand-ivory/60 p-6 transition-colors hover:border-brand-blue/50 hover:bg-white"
+                  className="reveal-up rounded-2xl border border-brand-grey-light bg-brand-ivory/80 dark:bg-[#1b222e]/90 p-6 transition-colors hover:border-brand-blue/50 hover:bg-white dark:hover:bg-[#202836]"
                 >
                   <span className="text-xs font-mono font-semibold text-brand-blue">
                     {pillar.code}
@@ -209,7 +231,7 @@ export function HomePage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="rounded-2xl border border-brand-grey-light bg-white p-5">
+                <div className="rounded-2xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-5">
                   <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-brand-blue">
                     Missão
                   </h3>
@@ -227,7 +249,7 @@ export function HomePage() {
                     className="mt-2 text-sm leading-relaxed text-brand-grey-muted"
                   />
                 </div>
-                <div className="rounded-2xl border border-brand-grey-light bg-white p-5">
+                <div className="rounded-2xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-5">
                   <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-brand-blue">
                     Visão
                   </h3>
@@ -250,7 +272,7 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   to="/sobre"
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-black px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-blue"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#171717] dark:bg-brand-blue px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-blue dark:hover:bg-brand-blue-hover"
                 >
                   <span>Conhecer a {content.brand.name}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -262,7 +284,7 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6 reveal-up">
-              <div className="relative overflow-hidden rounded-3xl border border-brand-grey-light bg-white p-3 shadow-xl">
+              <div className="relative overflow-hidden rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-3 shadow-xl">
                 <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl">
                   <EditableImage
                     src={content.copy.aboutPhoto}
@@ -298,7 +320,7 @@ export function HomePage() {
       </section>
 
       {/* SECÇÃO 04 — ESPECIALIDADES (6 Serviços) */}
-      <section id="servicos" className="bg-white py-20 sm:py-28 border-y border-brand-grey-light">
+      <section id="servicos" className="bg-white dark:bg-[#141922] py-20 sm:py-28 border-y border-brand-grey-light">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
@@ -320,7 +342,7 @@ export function HomePage() {
             </div>
             <Link
               to="/servicos"
-              className="inline-flex items-center gap-2 rounded-full border border-brand-black px-5 py-2.5 text-xs font-semibold text-brand-black hover:bg-brand-black hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-brand-black px-5 py-2.5 text-xs font-semibold text-brand-black hover:bg-[#171717] hover:text-white dark:hover:bg-brand-blue dark:hover:border-brand-blue transition-colors"
             >
               <span>Explorar todos os serviços</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -331,7 +353,7 @@ export function HomePage() {
             {content.services.map((srv) => (
               <article
                 key={srv.id}
-                className="reveal-up flex flex-col overflow-hidden rounded-3xl border border-brand-grey-light bg-brand-ivory/40 transition-all duration-300 hover:border-brand-blue/50 hover:bg-white hover:shadow-xl"
+                className="reveal-up flex flex-col overflow-hidden rounded-3xl border border-brand-grey-light bg-brand-ivory/40 dark:bg-[#19202b] transition-all duration-300 hover:border-brand-blue/50 hover:bg-white dark:hover:bg-[#1d2532] hover:shadow-xl"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-brand-grey-light">
                   <EditableImage
@@ -360,7 +382,7 @@ export function HomePage() {
                     }
                     className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                   />
-                  <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-brand-black backdrop-blur-sm">
+                  <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#171717] backdrop-blur-sm">
                     {srv.number} · Referência de serviço
                   </span>
                 </div>
@@ -434,7 +456,7 @@ export function HomePage() {
       <ScrollVideoSection />
 
       {/* SECÇÃO 05 — PROJETOS & GALERIA ARQUITETÓNICA */}
-      <section id="projetos" className="bg-white py-20 sm:py-28 border-y border-brand-grey-light">
+      <section id="projetos" className="bg-white dark:bg-[#141922] py-20 sm:py-28 border-y border-brand-grey-light">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
           <div className="mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
@@ -452,7 +474,7 @@ export function HomePage() {
                 onClick={() => setActiveCategory('Todos')}
                 className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                   activeCategory === 'Todos'
-                    ? 'bg-brand-black text-white'
+                    ? 'bg-[#171717] dark:bg-brand-blue text-white'
                     : 'bg-brand-ivory text-brand-black hover:bg-brand-grey-light'
                 }`}
               >
@@ -480,6 +502,20 @@ export function HomePage() {
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
+
+          <div className="mt-14 pt-12 border-t border-brand-grey-light space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-blue">
+                  Galeria Organizada de Obra
+                </span>
+                <h3 className="mt-1 font-display text-2xl sm:text-3xl font-semibold text-brand-black">
+                  Registos fotográficos por especialidade
+                </h3>
+              </div>
+            </div>
+            <PhotoGallery compact maxItems={8} />
+          </div>
         </div>
       </section>
 
@@ -499,8 +535,14 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* FUNIL DE QUALIFICAÇÃO INTERATIVO */}
+      <SalesFunnelSection />
+
+      {/* VÍDEOS INSTAGRAM & CANAIS SOCIAIS */}
+      <SocialMediaHub id="redes-e-videos" />
+
       {/* SECÇÃO 07 — PROCESSO DE TRABALHO (6 Etapas) */}
-      <section id="processo" className="bg-white py-20 sm:py-28 border-y border-brand-grey-light">
+      <section id="processo" className="bg-white dark:bg-[#141922] py-20 sm:py-28 border-y border-brand-grey-light">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
@@ -513,7 +555,7 @@ export function HomePage() {
             </div>
             <Link
               to="/processo"
-              className="inline-flex items-center gap-2 rounded-full border border-brand-black px-5 py-2.5 text-xs font-semibold text-brand-black hover:bg-brand-black hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-brand-black px-5 py-2.5 text-xs font-semibold text-brand-black hover:bg-[#171717] hover:text-white dark:hover:bg-brand-blue dark:hover:border-brand-blue transition-colors"
             >
               <span>Ver detalhes do processo</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -541,8 +583,20 @@ export function HomePage() {
       </section>
 
       {/* SECÇÃO 08 — QUALIDADE E SEGURANÇA (Normas UE) */}
-      <section id="qualidade" className="bg-brand-black text-white py-20 sm:py-28">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+      <section id="qualidade" className="relative overflow-hidden bg-[#171717] text-white py-20 sm:py-28">
+        <img
+          src="/media/service-isolamento.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0b0f14]/94 via-[#0d131a]/88 to-[#090d12]/95"
+        />
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-5">
               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-blue">
@@ -609,7 +663,7 @@ export function HomePage() {
                 {approvedTestimonials.map((t) => (
                   <blockquote
                     key={t.id}
-                    className="rounded-3xl border border-brand-grey-light bg-white p-7 shadow-sm"
+                    className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-7 shadow-sm"
                   >
                     <p className="text-sm leading-relaxed text-brand-black">“{t.quote}”</p>
                     <footer className="mt-5 border-t border-brand-grey-light pt-4 text-xs">
@@ -621,7 +675,7 @@ export function HomePage() {
               </div>
             </div>
           ) : (
-            <div className="rounded-3xl border border-brand-grey-light bg-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
               <div className="max-w-2xl space-y-3">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-blue">
                   <UserCheck className="h-4 w-4" />
@@ -638,7 +692,7 @@ export function HomePage() {
               </div>
               <Link
                 to="/contactos"
-                className="shrink-0 inline-flex items-center gap-2 rounded-full border border-brand-black px-6 py-3 text-sm font-semibold text-brand-black hover:bg-brand-black hover:text-white transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 rounded-full border border-brand-black px-6 py-3 text-sm font-semibold text-brand-black hover:bg-[#171717] hover:text-white dark:hover:bg-brand-blue dark:hover:border-brand-blue transition-colors"
               >
                 <span>Partilhar feedback de obra</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -649,8 +703,20 @@ export function HomePage() {
       </section>
 
       {/* SECÇÃO 10 — PEDIDO DE ORÇAMENTO CTA */}
-      <section className="bg-brand-blue text-white py-16 sm:py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+      <section className="relative overflow-hidden bg-brand-blue text-white py-16 sm:py-20">
+        <img
+          src="/media/service-barramento.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#054e75]/93 via-brand-blue/88 to-[#08334a]/94"
+        />
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="max-w-2xl space-y-3">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/85">
               <Sparkles className="h-4 w-4" />
@@ -684,7 +750,7 @@ export function HomePage() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/orcamento"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-brand-black shadow-lg hover:bg-brand-ivory transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#171717] shadow-lg hover:bg-[#f5f4f0] transition-colors"
             >
               <span>Solicitar Orçamento Agora</span>
               <ArrowRight className="h-4 w-4" />
@@ -702,7 +768,7 @@ export function HomePage() {
       </section>
 
       {/* SECÇÃO 11 — CONTACTOS */}
-      <section id="contactos" className="bg-white py-20 sm:py-28">
+      <section id="contactos" className="bg-white dark:bg-[#141922] py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5 space-y-6">
@@ -759,10 +825,69 @@ export function HomePage() {
                     </strong>
                   </div>
                 </div>
+
+                <div className="flex flex-wrap gap-2.5 pt-1">
+                  <a
+                    href={buildWhatsAppUrl(content.contacts.whatsappPrimaryHref)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#15803d] px-4 py-2 text-xs font-semibold text-white hover:opacity-95 transition-opacity"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href={buildTrackedOutboundUrl(content.contacts.instagram, 'contact_section', 'ig')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-brand-grey-light px-4 py-2 text-xs font-semibold text-brand-black hover:border-brand-blue hover:text-brand-blue transition-colors"
+                  >
+                    <Instagram className="h-3.5 w-3.5" />
+                    <span>Instagram</span>
+                  </a>
+                  <a
+                    href={buildTrackedOutboundUrl(content.contacts.facebook, 'contact_section', 'fb')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-brand-grey-light px-4 py-2 text-xs font-semibold text-brand-black hover:border-brand-blue hover:text-brand-blue transition-colors"
+                  >
+                    <Facebook className="h-3.5 w-3.5" />
+                    <span>Facebook</span>
+                  </a>
+                  {content.contacts.tiktok && (
+                    <a
+                      href={buildTrackedOutboundUrl(content.contacts.tiktok, 'contact_section', 'tiktok')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-brand-grey-light px-4 py-2 text-xs font-semibold text-brand-black hover:border-brand-blue hover:text-brand-blue transition-colors"
+                    >
+                      <TikTokIcon className="h-3.5 w-3.5" />
+                      <span>TikTok</span>
+                    </a>
+                  )}
+                  {content.contacts.linkedin && (
+                    <a
+                      href={buildTrackedOutboundUrl(content.contacts.linkedin, 'contact_section', 'linkedin')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-brand-grey-light px-4 py-2 text-xs font-semibold text-brand-black hover:border-brand-blue hover:text-brand-blue transition-colors"
+                    >
+                      <Linkedin className="h-3.5 w-3.5" />
+                      <span>LinkedIn</span>
+                    </a>
+                  )}
+                  <a
+                    href={buildMailtoUrl(content.contacts.emailHref)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-brand-grey-light px-4 py-2 text-xs font-semibold text-brand-black hover:border-brand-blue hover:text-brand-blue transition-colors"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    <span>Gmail</span>
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-3xl border border-brand-grey-light bg-white p-6 sm:p-10 shadow-sm">
+            <div className="lg:col-span-7 rounded-3xl border border-brand-grey-light bg-white dark:bg-[#151a22] p-6 sm:p-10 shadow-sm">
               <h3 className="font-display text-2xl font-semibold text-brand-black mb-6">
                 Envie-nos uma mensagem
               </h3>

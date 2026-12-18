@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import { SiteContentProvider } from './context/SiteContentContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
@@ -32,30 +33,32 @@ function PageFallback() {
 
 export function App() {
   return (
-    <SiteContentProvider>
-      <BrowserRouter>
-        <Layout>
-          <Suspense fallback={<PageFallback />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/sobre" element={<AboutPage />} />
-              <Route path="/servicos" element={<ServicesPage />} />
-              <Route path="/projetos" element={<ProjectsPage />} />
-              <Route path="/projetos/:slug" element={<ProjectDetailPage />} />
-              <Route path="/processo" element={<ProcessPage />} />
-              <Route path="/qualidade-e-seguranca" element={<QualityPage />} />
-              <Route path="/contactos" element={<ContactPage />} />
-              <Route path="/orcamento" element={<QuotePage />} />
-              <Route path="/politica-de-privacidade" element={<PrivacyPage />} />
-              <Route path="/politica-de-cookies" element={<CookiesPage />} />
-              <Route path="/termos-e-condicoes" element={<TermsPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </Suspense>
-        </Layout>
-      </BrowserRouter>
-    </SiteContentProvider>
+    <ThemeProvider>
+      <SiteContentProvider>
+        <BrowserRouter>
+          <Layout>
+            <Suspense fallback={<PageFallback />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/sobre" element={<AboutPage />} />
+                <Route path="/servicos" element={<ServicesPage />} />
+                <Route path="/projetos" element={<ProjectsPage />} />
+                <Route path="/projetos/:slug" element={<ProjectDetailPage />} />
+                <Route path="/processo" element={<ProcessPage />} />
+                <Route path="/qualidade-e-seguranca" element={<QualityPage />} />
+                <Route path="/contactos" element={<ContactPage />} />
+                <Route path="/orcamento" element={<QuotePage />} />
+                <Route path="/politica-de-privacidade" element={<PrivacyPage />} />
+                <Route path="/politica-de-cookies" element={<CookiesPage />} />
+                <Route path="/termos-e-condicoes" element={<TermsPage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="*" element={<HomePage />} />
+              </Routes>
+            </Suspense>
+          </Layout>
+        </BrowserRouter>
+      </SiteContentProvider>
+    </ThemeProvider>
   );
 }
 
